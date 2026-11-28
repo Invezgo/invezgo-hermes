@@ -6,7 +6,7 @@ Ask your agent things like *"Which brokers accumulated BBCA this week?"*, *"Show
 
 ## What you get
 
-91 read-only tools, one per endpoint of the Invezgo OpenAPI spec, grouped into toolsets:
+94 read-only tools, one per endpoint of the Invezgo OpenAPI spec, grouped into toolsets:
 
 | Toolset | Covers |
 |---|---|
@@ -42,7 +42,7 @@ hermes plugins enable invezgo
 
 ### Recommended: Tool Search
 
-91 tool schemas take a noticeable share of the context window. Turn on Hermes [Tool Search](https://hermes-agent.nousresearch.com/docs/user-guide/features/tool-search) so the model loads Invezgo tools on demand, or disable the toolsets you don't need with `hermes tools`.
+94 tool schemas take a noticeable share of the context window. Turn on Hermes [Tool Search](https://hermes-agent.nousresearch.com/docs/user-guide/features/tool-search) so the model loads Invezgo tools on demand, or disable the toolsets you don't need with `hermes tools`.
 
 ## Write access (opt-in)
 

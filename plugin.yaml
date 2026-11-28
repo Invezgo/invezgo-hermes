@@ -1,5 +1,5 @@
 name: invezgo
-version: 1.0.0
+version: 1.1.0
 description: Indonesia Stock Exchange (IDX) market data, broker flow, shareholders and financials from the Invezgo API
 author: Invezgo
 homepage: https://invezgo.com
@@ -22,10 +22,12 @@ provides_tools:
   - invezgo_alerts_update
   - invezgo_analysis_broker_stalker
   - invezgo_analysis_broker_stalker_list
+  - invezgo_analysis_candle_brokers
   - invezgo_analysis_disclosure
   - invezgo_analysis_financial_statement
   - invezgo_analysis_financial_statement_chart
   - invezgo_analysis_flow_of_funds
+  - invezgo_analysis_footprint
   - invezgo_analysis_free_float
   - invezgo_analysis_get_advance_chart
   - invezgo_analysis_get_broker_list
@@ -48,6 +50,7 @@ provides_tools:
   - invezgo_analysis_inventory_stock_chart
   - invezgo_analysis_keystat
   - invezgo_analysis_keystat_chart
+  - invezgo_analysis_large_orders
   - invezgo_analysis_momentum_chart
   - invezgo_analysis_news
   - invezgo_analysis_notation

@@ -21,7 +21,8 @@ BASE_URL = SPEC["servers"][0]["url"].rstrip("/")
 METHODS = ("get", "post", "put", "patch", "delete")
 # Non-GET ops change user data (watchlist, journal, alert, ...); off unless INVEZGO_ALLOW_WRITE=1.
 READ_ONLY_POSTS = {"ScreenerController_screen"}
-MAX_DESC = 800  # keeps all 91 schemas ~120k chars; the model sees real response fields anyway
+SKIP_TAGS = {"WebSocket"}  # /ws needs a WebSocket upgrade; a one-shot HTTP tool can't use it
+MAX_DESC = 800  # keeps all 94 schemas ~120k chars; the model sees real response fields anyway
 MAX_RESULT = 60_000  # shortcut: hard cut of huge responses, upgrade to pagination hints if models need full data
 
 
@@ -125,6 +126,8 @@ def operations():
         for method in METHODS:
             op = item.get(method)
             if not op:
+                continue
+            if SKIP_TAGS & set(op.get("tags") or []):
                 continue
             if method != "get" and op["operationId"] not in READ_ONLY_POSTS and not allow_write:
                 continue

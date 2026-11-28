@@ -33,7 +33,8 @@ assert "invezgo_journals_delete_watchlists" not in ctx.tools, "writes must be of
 with mock.patch.dict(os.environ, {"INVEZGO_ALLOW_WRITE": "1"}):
     full = Ctx()
     plugin.register(full)
-total = sum(1 for p in plugin.SPEC["paths"].values() for m in plugin.METHODS if m in p)
+total = sum(1 for p in plugin.SPEC["paths"].values() for m in plugin.METHODS
+            if m in p and not plugin.SKIP_TAGS & set(p[m].get("tags") or []))
 assert len(full.tools) == total, (len(full.tools), total)
 
 # plugin.yaml provides_tools must list every tool (Hermes validate fails otherwise); --sync rewrites it.

@@ -3319,7 +3319,7 @@
             "description": "Jumlah transaksi per halaman.",
             "schema": {
               "minimum": 1,
-              "maximum": 1000,
+              "maximum": 500,
               "default": 50,
               "example": 50,
               "type": "integer"
@@ -3481,7 +3481,7 @@
                   "nextPage": 2,
                   "data": [
                     {
-                      "order_id": 202609160001850050,
+                      "order_id": 202609160001850054,
                       "buy_order_id": 4744032,
                       "sell_order_id": 4746247,
                       "board": "RG",
@@ -3976,7 +3976,7 @@
     },
     "/analysis/order-book/{code}": {
       "get": {
-        "description": "\n    Mendapatkan data order book untuk saham dengan tanggal terakhir atau data historis pada tanggal/waktu tertentu.\n\n    Mode Pengambilan Data:\n    - Realtime: Tanpa parameter date/time - menggunakan data realtime saat jam trading atau data terbaru\n    - Historis: Dengan parameter date dan time - mengambil data order book pada timestamp tertentu\n\n    Respons:\n    - code: Kode saham (diberi akhiran pasar bila market bukan RG, mis. BBCANG)\n    - bid: Daftar level antrian beli, urut dari level 1 (harga terbaik); kunci tiap item memakai nomor level n:\n      - bid<n>price: Harga bid level n (Rupiah)\n      - bid<n>lot: Jumlah lot pada level n\n      - bid<n>freq: Jumlah order pada level n\n    - offer: Daftar level antrian jual, urut dari level 1 (harga terbaik); kunci tiap item memakai nomor level n:\n      - offer<n>price: Harga offer level n (Rupiah)\n      - offer<n>lot: Jumlah lot pada level n\n      - offer<n>freq: Jumlah order pada level n\n\n    Parameter Historis:\n    - date: Tanggal dalam format YYYY-MM-DD (opsional, minimal 2026-03-25)\n    - time: Waktu WIB dalam format HH:MM atau HH:MM:SS (opsional); snapshot terdekat pada tanggal tersebut\n    - Catatan: date dan time HARUS diisi bersamaan atau kedua-duanya tidak diisi\n\n    Update: Real-time (tanpa date/time) atau Historical (dengan date/time)\n\n    ---\n    [English]\n\n    Get order book data for a stock with the latest date or historical data at specific date/time.\n\n    Data Retrieval Modes:\n    - Realtime: Without date/time parameters - uses realtime data during trading hours or the latest data\n    - Historical: With date and time parameters - retrieves order book data at specific timestamp\n\n    Response:\n    - code: Stock code (with the market suffix when market is not RG, e.g. BBCANG)\n    - bid: List of buy queue levels, ordered from level 1 (best price); each item's keys use the level number n:\n      - bid<n>price: Bid price at level n (Rupiah)\n      - bid<n>lot: Number of lots at level n\n      - bid<n>freq: Number of orders at level n\n    - offer: List of sell queue levels, ordered from level 1 (best price); each item's keys use the level number n:\n      - offer<n>price: Offer price at level n (Rupiah)\n      - offer<n>lot: Number of lots at level n\n      - offer<n>freq: Number of orders at level n\n\n    Historical Parameters:\n    - date: Date in YYYY-MM-DD format (optional, minimum 2026-03-25)\n    - time: WIB time in HH:MM or HH:MM:SS format (optional); nearest snapshot on that date\n    - Note: date and time MUST be filled together or both empty\n\n    Update: Real-time (without date/time) or Historical (with date/time)\n    ",
+        "description": "\n    Mendapatkan data order book untuk saham dengan tanggal terakhir atau data historis pada tanggal/waktu tertentu.\n\n    Mode Pengambilan Data:\n    - Realtime: Tanpa parameter date/time - menggunakan data realtime saat jam trading atau data terbaru\n    - Historis: Dengan parameter date dan time - mengambil data order book pada timestamp tertentu\n\n    Respons:\n    - code: Kode saham (diberi akhiran pasar bila market bukan RG, mis. BBCANG)\n    - date: Waktu data (WIB). Saat realtime berisi waktu data diambil; selain itu waktu data tercatat. null bila data tidak ada\n    - bid: Daftar level antrian beli, urut dari level 1 (harga terbaik); kunci tiap item memakai nomor level n:\n      - bid<n>price: Harga bid level n (Rupiah)\n      - bid<n>lot: Jumlah lot pada level n\n      - bid<n>freq: Jumlah order pada level n\n    - offer: Daftar level antrian jual, urut dari level 1 (harga terbaik); kunci tiap item memakai nomor level n:\n      - offer<n>price: Harga offer level n (Rupiah)\n      - offer<n>lot: Jumlah lot pada level n\n      - offer<n>freq: Jumlah order pada level n\n\n    Parameter Historis:\n    - date: Tanggal dalam format YYYY-MM-DD (opsional, minimal 2026-03-25)\n    - time: Waktu WIB dalam format HH:MM atau HH:MM:SS (opsional); snapshot terdekat pada tanggal tersebut\n    - Catatan: date dan time HARUS diisi bersamaan atau kedua-duanya tidak diisi\n\n    Update: Real-time (tanpa date/time) atau Historical (dengan date/time)\n\n    ---\n    [English]\n\n    Get order book data for a stock with the latest date or historical data at specific date/time.\n\n    Data Retrieval Modes:\n    - Realtime: Without date/time parameters - uses realtime data during trading hours or the latest data\n    - Historical: With date and time parameters - retrieves order book data at specific timestamp\n\n    Response:\n    - code: Stock code (with the market suffix when market is not RG, e.g. BBCANG)\n    - date: Time of the data (WIB). For realtime data, when it was retrieved; otherwise when it was recorded. null when there is no data\n    - bid: List of buy queue levels, ordered from level 1 (best price); each item's keys use the level number n:\n      - bid<n>price: Bid price at level n (Rupiah)\n      - bid<n>lot: Number of lots at level n\n      - bid<n>freq: Number of orders at level n\n    - offer: List of sell queue levels, ordered from level 1 (best price); each item's keys use the level number n:\n      - offer<n>price: Offer price at level n (Rupiah)\n      - offer<n>lot: Number of lots at level n\n      - offer<n>freq: Number of orders at level n\n\n    Historical Parameters:\n    - date: Date in YYYY-MM-DD format (optional, minimum 2026-03-25)\n    - time: WIB time in HH:MM or HH:MM:SS format (optional); nearest snapshot on that date\n    - Note: date and time MUST be filled together or both empty\n\n    Update: Real-time (without date/time) or Historical (with date/time)\n    ",
         "externalDocs": {
           "url": "https://invezgo.com/id/chart/BBCA",
           "description": "Lihat contoh penggunaan di website Invezgo"
@@ -4055,6 +4055,7 @@
                 },
                 "example": {
                   "code": "BBCA",
+                  "date": "2025-09-29T08:58:00.000Z",
                   "bid": [
                     {
                       "bid1price": 7750,
@@ -4584,7 +4585,7 @@
     },
     "/analysis/intraday-data/{code}": {
       "get": {
-        "description": "\n    Mendapatkan data harga intraday untuk saham dengan tanggal terakhir atau data historis pada tanggal tertentu.\n\n    Mode Pengambilan Data:\n    - Realtime: Tanpa parameter date - menggunakan data realtime saat jam trading atau data harian terbaru\n    - Historis: Dengan parameter date - mengambil data harian pada tanggal tersebut\n\n    Respons:\n    - code: Kode saham\n    - open: Harga pembukaan (Rupiah)\n    - high: Harga tertinggi (Rupiah)\n    - low: Harga terendah (Rupiah)\n    - close: Harga terakhir/penutupan (Rupiah)\n    - avg: Harga rata-rata (Rupiah); pada data historis sama dengan close\n    - volume: Volume transaksi (lembar)\n    - freq: Frekuensi transaksi (kali)\n    - value: Nilai transaksi (Rupiah)\n    - prev: Harga penutupan hari bursa sebelumnya (Rupiah)\n    - bid_price: Harga bid terbaik (Rupiah)\n    - bid_lot: Volume antrian pada bid terbaik\n    - bid_freq: Jumlah order pada bid terbaik\n    - offer_price: Harga offer terbaik (Rupiah)\n    - offer_lot: Volume antrian pada offer terbaik\n    - offer_freq: Jumlah order pada offer terbaik\n    - iep: Indicative Equilibrium Price saat pra-pembukaan/pra-penutupan (Rupiah); 0 pada data historis\n    - iev: Indicative Equilibrium Volume saat pra-pembukaan/pra-penutupan; 0 pada data historis\n\n    Update: Real-time (tanpa date) atau Historical (dengan date)\n\n    ---\n    [English]\n\n    Get intraday stock data with the latest date or historical data on a specific date.\n\n    Data Retrieval Modes:\n    - Realtime: Without the date parameter - uses realtime data during trading hours or the latest daily data\n    - Historical: With the date parameter - retrieves daily data on that date\n\n    Response:\n    - code: Stock code\n    - open: Opening price (Rupiah)\n    - high: Highest price (Rupiah)\n    - low: Lowest price (Rupiah)\n    - close: Last/closing price (Rupiah)\n    - avg: Average price (Rupiah); equals close for historical data\n    - volume: Trading volume (shares)\n    - freq: Trade frequency (count)\n    - value: Trading value (Rupiah)\n    - prev: Previous trading day's closing price (Rupiah)\n    - bid_price: Best bid price (Rupiah)\n    - bid_lot: Queued volume at the best bid\n    - bid_freq: Number of orders at the best bid\n    - offer_price: Best offer price (Rupiah)\n    - offer_lot: Queued volume at the best offer\n    - offer_freq: Number of orders at the best offer\n    - iep: Indicative Equilibrium Price during pre-opening/pre-closing (Rupiah); 0 for historical data\n    - iev: Indicative Equilibrium Volume during pre-opening/pre-closing; 0 for historical data\n\n    Update: Real-time (without date) or Historical (with date)\n    ",
+        "description": "\n    Mendapatkan data harga intraday untuk saham dengan tanggal terakhir atau data historis pada tanggal tertentu.\n\n    Mode Pengambilan Data:\n    - Realtime: Tanpa parameter date - menggunakan data realtime saat jam trading atau data harian terbaru\n    - Historis: Dengan parameter date - mengambil data harian pada tanggal tersebut\n\n    Respons:\n    - code: Kode saham\n    - date: Waktu data (WIB). Saat realtime berisi waktu data diambil; selain itu waktu data tercatat, atau pukul 16:15 (penutupan bursa) untuk data harian. null bila data tidak ada\n    - open: Harga pembukaan (Rupiah)\n    - high: Harga tertinggi (Rupiah)\n    - low: Harga terendah (Rupiah)\n    - close: Harga terakhir/penutupan (Rupiah)\n    - avg: Harga rata-rata (Rupiah); pada data historis sama dengan close\n    - volume: Volume transaksi (lembar)\n    - freq: Frekuensi transaksi (kali)\n    - value: Nilai transaksi (Rupiah)\n    - prev: Harga penutupan hari bursa sebelumnya (Rupiah)\n    - bid_price: Harga bid terbaik (Rupiah)\n    - bid_lot: Volume antrian pada bid terbaik\n    - bid_freq: Jumlah order pada bid terbaik\n    - offer_price: Harga offer terbaik (Rupiah)\n    - offer_lot: Volume antrian pada offer terbaik\n    - offer_freq: Jumlah order pada offer terbaik\n    - iep: Indicative Equilibrium Price saat pra-pembukaan/pra-penutupan (Rupiah); 0 pada data historis\n    - iev: Indicative Equilibrium Volume saat pra-pembukaan/pra-penutupan; 0 pada data historis\n\n    Update: Real-time (tanpa date) atau Historical (dengan date)\n\n    ---\n    [English]\n\n    Get intraday stock data with the latest date or historical data on a specific date.\n\n    Data Retrieval Modes:\n    - Realtime: Without the date parameter - uses realtime data during trading hours or the latest daily data\n    - Historical: With the date parameter - retrieves daily data on that date\n\n    Response:\n    - code: Stock code\n    - date: Time of the data (WIB). For realtime data, when it was retrieved; otherwise when it was recorded, or 16:15 (market close) for daily data. null when there is no data\n    - open: Opening price (Rupiah)\n    - high: Highest price (Rupiah)\n    - low: Lowest price (Rupiah)\n    - close: Last/closing price (Rupiah)\n    - avg: Average price (Rupiah); equals close for historical data\n    - volume: Trading volume (shares)\n    - freq: Trade frequency (count)\n    - value: Trading value (Rupiah)\n    - prev: Previous trading day's closing price (Rupiah)\n    - bid_price: Best bid price (Rupiah)\n    - bid_lot: Queued volume at the best bid\n    - bid_freq: Number of orders at the best bid\n    - offer_price: Best offer price (Rupiah)\n    - offer_lot: Queued volume at the best offer\n    - offer_freq: Number of orders at the best offer\n    - iep: Indicative Equilibrium Price during pre-opening/pre-closing (Rupiah); 0 for historical data\n    - iev: Indicative Equilibrium Volume during pre-opening/pre-closing; 0 for historical data\n\n    Update: Real-time (without date) or Historical (with date)\n    ",
         "externalDocs": {
           "url": "https://invezgo.com/id/chart/BBCA",
           "description": "Lihat contoh penggunaan di website Invezgo"
@@ -4652,6 +4653,7 @@
                 },
                 "example": {
                   "code": "BBCA",
+                  "date": "2025-09-29T08:58:00.000Z",
                   "open": 8625,
                   "high": 8675,
                   "low": 8600,
@@ -4892,7 +4894,7 @@
     },
     "/analysis/intraday-index/{code}": {
       "get": {
-        "description": "\n    Mendapatkan data harga intraday untuk index dengan tanggal terakhir.\n\n    Mode Pengambilan Data:\n    - Realtime: Saat jam trading - menggunakan data realtime\n    - Data terakhir: Di luar jam trading - menggunakan data harian hari bursa terakhir\n\n    Respons:\n    - code: Kode index\n    - open: Nilai pembukaan index\n    - high: Nilai tertinggi index\n    - low: Nilai terendah index\n    - close: Nilai terakhir/penutupan index\n    - volume: Volume transaksi (lembar)\n    - freq: Frekuensi transaksi (kali)\n    - value: Nilai transaksi (Rupiah)\n    - prev: Nilai penutupan index hari bursa sebelumnya\n    - positive: Jumlah saham yang naik\n    - negative: Jumlah saham yang turun\n    - neutral: Jumlah saham yang tidak berubah\n    - suspend: Jumlah saham yang tidak diperdagangkan/disuspensi\n    - market_cap: Kapitalisasi pasar (Rupiah)\n    - market_value: Nilai pasar (Rupiah); di luar jam bursa sama dengan value\n\n    Update: Real-time\n\n    ---\n    [English]\n\n    Get intraday data for an index with the latest date.\n\n    Data Retrieval Modes:\n    - Realtime: During trading hours - uses realtime data\n    - Latest: Outside trading hours - uses the latest trading day's daily data\n\n    Response:\n    - code: Index code\n    - open: Index opening value\n    - high: Index highest value\n    - low: Index lowest value\n    - close: Index last/closing value\n    - volume: Trading volume (shares)\n    - freq: Trade frequency (count)\n    - value: Trading value (Rupiah)\n    - prev: Index closing value on the previous trading day\n    - positive: Number of advancing stocks\n    - negative: Number of declining stocks\n    - neutral: Number of unchanged stocks\n    - suspend: Number of untraded/suspended stocks\n    - market_cap: Market capitalization (Rupiah)\n    - market_value: Market value (Rupiah); outside trading hours equals value\n\n    Update: Real-time\n    ",
+        "description": "\n    Mendapatkan data harga intraday untuk index dengan tanggal terakhir.\n\n    Mode Pengambilan Data:\n    - Realtime: Saat jam trading - menggunakan data realtime\n    - Data terakhir: Di luar jam trading - menggunakan data harian hari bursa terakhir\n\n    Respons:\n    - code: Kode index\n    - date: Waktu data (WIB). Saat realtime berisi waktu data diambil; selain itu pukul 16:15 (penutupan bursa) pada hari bursa tersebut. null bila data tidak ada\n    - open: Nilai pembukaan index\n    - high: Nilai tertinggi index\n    - low: Nilai terendah index\n    - close: Nilai terakhir/penutupan index\n    - volume: Volume transaksi (lembar)\n    - freq: Frekuensi transaksi (kali)\n    - value: Nilai transaksi (Rupiah)\n    - prev: Nilai penutupan index hari bursa sebelumnya\n    - positive: Jumlah saham yang naik\n    - negative: Jumlah saham yang turun\n    - neutral: Jumlah saham yang tidak berubah\n    - suspend: Jumlah saham yang tidak diperdagangkan/disuspensi\n    - market_cap: Kapitalisasi pasar (Rupiah)\n    - market_value: Nilai pasar (Rupiah); di luar jam bursa sama dengan value\n\n    Update: Real-time\n\n    ---\n    [English]\n\n    Get intraday data for an index with the latest date.\n\n    Data Retrieval Modes:\n    - Realtime: During trading hours - uses realtime data\n    - Latest: Outside trading hours - uses the latest trading day's daily data\n\n    Response:\n    - code: Index code\n    - date: Time of the data (WIB). For realtime data, when it was retrieved; otherwise 16:15 (market close) of that trading day. null when there is no data\n    - open: Index opening value\n    - high: Index highest value\n    - low: Index lowest value\n    - close: Index last/closing value\n    - volume: Trading volume (shares)\n    - freq: Trade frequency (count)\n    - value: Trading value (Rupiah)\n    - prev: Index closing value on the previous trading day\n    - positive: Number of advancing stocks\n    - negative: Number of declining stocks\n    - neutral: Number of unchanged stocks\n    - suspend: Number of untraded/suspended stocks\n    - market_cap: Market capitalization (Rupiah)\n    - market_value: Market value (Rupiah); outside trading hours equals value\n\n    Update: Real-time\n    ",
         "externalDocs": {
           "url": "https://invezgo.com/id/chart/BBCA",
           "description": "Lihat contoh penggunaan di website Invezgo"
@@ -4933,6 +4935,7 @@
                 },
                 "example": {
                   "code": "COMPOSITE",
+                  "date": "2025-09-29T08:58:00.000Z",
                   "open": 8027.83,
                   "high": 8296.94,
                   "low": 7481.99,
@@ -6040,6 +6043,885 @@
           }
         ],
         "summary": "[REALTIME] Stock/Index Multi Timeframe Chart",
+        "tags": [
+          "Indonesia Stock Data API"
+        ]
+      }
+    },
+    "/analysis/large-orders/{code}": {
+      "get": {
+        "description": "\n    Mendapatkan daftar order agresif berukuran besar pada satu hari bursa: transaksi dikelompokkan berdasarkan nomor order agresor (pihak yang memicu transaksi; sisi ditentukan dari `action` BUY/SELL), hanya papan reguler (RG).\n\n    Respons:\n    - count: Jumlah seluruh order agresor pada hari tersebut (sebelum dipangkas)\n    - orders: Maksimal 300 order dengan nilai terbesar, diurutkan menurut waktu menaik, tiap item berisi:\n      - time: Waktu transaksi pertama order (format HH:MM:SS, WIB)\n      - time_last: Waktu transaksi terakhir order (format HH:MM:SS, WIB)\n      - side: Sisi agresor, `BUY` (HAKA) atau `SELL` (HAKI)\n      - lot: Total lot order\n      - value: Total nilai order (Rupiah)\n      - price: Harga rata-rata tertimbang order (Rupiah, dibulatkan)\n      - trades: Jumlah transaksi yang membentuk order\n      - broker: Kode broker agresor (baru tersedia setelah EOD; sebelumnya bisa kosong)\n      - foreign: `true` bila agresor adalah investor asing\n\n    Update: Real-time\n\n    Terbatas untuk data 2 tahun terakhir\n    Data Awal: 2010-01-01 [ENTERPRISE]\n\n    ---\n    [English]\n\n    Get large aggressive orders for one trading day: trades are grouped by the aggressor's order number (the party that triggered the trade; the side comes from `action` BUY/SELL), regular board (RG) only.\n\n    Response:\n    - count: Number of all aggressor orders on that day (before truncation)\n    - orders: Up to the 300 orders with the largest value, in ascending time order, each item contains:\n      - time: Time of the order's first trade (HH:MM:SS, WIB)\n      - time_last: Time of the order's last trade (HH:MM:SS, WIB)\n      - side: Aggressor side, `BUY` (HAKA) or `SELL` (HAKI)\n      - lot: Total lots of the order\n      - value: Total order value (Rupiah)\n      - price: Volume-weighted average price of the order (Rupiah, rounded)\n      - trades: Number of trades that make up the order\n      - broker: Aggressor broker code (available only after EOD; may be empty before then)\n      - foreign: `true` if the aggressor is a foreign investor\n\n    Update: Real-time\n\n    Limited to data for the last 2 years\n    Initial Data: 2010-01-01 [ENTERPRISE]\n    ",
+        "externalDocs": {
+          "url": "https://invezgo.com/id/analysis/realtime/BBCA?date=2025-01-02&scope=volume&range=5",
+          "description": "Lihat contoh penggunaan di website Invezgo"
+        },
+        "operationId": "AnalysisController_largeOrders",
+        "parameters": [
+          {
+            "name": "code",
+            "required": true,
+            "in": "path",
+            "description": "Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`.",
+            "schema": {
+              "minLength": 4,
+              "maxLength": 10,
+              "example": "BBCA",
+              "type": "string"
+            }
+          },
+          {
+            "name": "date",
+            "required": true,
+            "in": "query",
+            "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong.",
+            "schema": {
+              "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "example": "2024-12-30",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Daftar order agresor besar lengkap dan tersedia",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisController_largeOrdersResponse"
+                },
+                "example": {
+                  "count": 1842,
+                  "orders": [
+                    {
+                      "time": "09:00:03",
+                      "time_last": "09:00:04",
+                      "side": "BUY",
+                      "lot": 1250,
+                      "value": 11875000000,
+                      "price": 9500,
+                      "trades": 3,
+                      "broker": "YP",
+                      "foreign": false
+                    },
+                    {
+                      "time": "09:14:27",
+                      "time_last": "09:14:27",
+                      "side": "SELL",
+                      "lot": 3000,
+                      "value": 28500000000,
+                      "price": 9500,
+                      "trades": 1,
+                      "broker": "BK",
+                      "foreign": true
+                    },
+                    {
+                      "time": "10:42:51",
+                      "time_last": "10:42:55",
+                      "side": "BUY",
+                      "lot": 860,
+                      "value": 8170000000,
+                      "price": 9500,
+                      "trades": 5,
+                      "broker": "CC",
+                      "foreign": false
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key tidak dikirim, tidak valid, atau sudah kedaluwarsa - pastikan header `Authorization: Bearer <api_key>` sudah benar",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "message": "Authentication required",
+                  "error": "Unauthorized",
+                  "statusCode": 401,
+                  "timestamp": "2026-10-17T03:15:42.118Z",
+                  "path": "/analysis/large-orders/BB?date=2026-10-16",
+                  "requestId": "0f8b6c2e-7a1d-4c39-9b52-3e6f1d2a8c47"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Paket langganan Anda tidak mencakup endpoint ini - silakan upgrade paket langganan",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "message": "Starter role user only",
+                  "error": "Payment Required",
+                  "statusCode": 402,
+                  "timestamp": "2026-10-17T03:15:42.118Z",
+                  "path": "/analysis/large-orders/BB?date=2026-10-16",
+                  "requestId": "0f8b6c2e-7a1d-4c39-9b52-3e6f1d2a8c47"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Parameter permintaan tidak valid - lihat field `message` untuk parameter yang perlu diperbaiki",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "message": "`code`: Stock code must be at least 4 characters",
+                  "error": "Unprocessable Entity",
+                  "statusCode": 422,
+                  "timestamp": "2026-10-17T03:15:42.118Z",
+                  "path": "/analysis/large-orders/BB?date=2026-10-16",
+                  "requestId": "0f8b6c2e-7a1d-4c39-9b52-3e6f1d2a8c47"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Batas permintaan per menit atau kuota bulanan terlampaui - tunggu sesuai header `Retry-After` atau upgrade paket langganan",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              },
+              "Retry-After": {
+                "$ref": "#/components/headers/Retry-After"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "statusCode": 429,
+                  "message": "Too many requests: the ADVANCE plan allows 250 requests per minute on this endpoint. Try again in 57 seconds.",
+                  "error": "Too Many Requests"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Terjadi kesalahan pada server - silakan coba lagi; bila berlanjut, hubungi support dengan menyertakan `requestId`",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "statusCode": 500,
+                  "timestamp": "2026-10-16T02:15:30.123Z",
+                  "path": "/analysis/large-orders/BB?date=2026-10-16",
+                  "requestId": "8f14e45f-ceea-4c7a-9d2b-1c0d5f6e7a8b",
+                  "message": "Internal server error",
+                  "error": "Internal Server Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Data sementara tidak tersedia (mis. belum ada transaksi pada tanggal tersebut) - silakan coba beberapa saat lagi",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "message": "Large orders data is not available",
+                  "error": "Service Unavailable",
+                  "statusCode": 503,
+                  "timestamp": "2026-10-17T03:15:42.118Z",
+                  "path": "/analysis/large-orders/BB?date=2026-10-16",
+                  "requestId": "0f8b6c2e-7a1d-4c39-9b52-3e6f1d2a8c47"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "summary": "[REALTIME] Stock Large Orders",
+        "tags": [
+          "Indonesia Stock Data API"
+        ]
+      }
+    },
+    "/analysis/candle-brokers/{code}": {
+      "get": {
+        "description": "\n    Mendapatkan rincian broker di balik transaksi pada satu jendela waktu (mis. satu candle) pada satu hari bursa: sisi agresor dan pasif, net per broker, serta total lot asing. Hanya papan reguler (RG) dengan sisi transaksi yang diketahui.\n\n    Jendela waktu dibulatkan per menit: `timefrom` pada detik :00, `timeto` pada detik :59 (inklusif), maksimal 1 jam. Format `HH:MM:SS` atau `HH:MM`; selain itu ditolak dengan 422.\n\n    Respons:\n    - aggr_buy_lot: Total lot agresor beli (HAKA) pada jendela waktu\n    - aggr_sell_lot: Total lot agresor jual (HAKI) pada jendela waktu\n    - foreign_buy_lot: Total lot beli oleh investor asing\n    - foreign_sell_lot: Total lot jual oleh investor asing\n    - aggr_buy: 10 broker agresor beli teratas, tiap item berisi `broker`, `lot`, `foreign`\n    - aggr_sell: 10 broker agresor jual teratas, tiap item berisi `broker`, `lot`, `foreign`\n    - pass_buy: 10 broker pembeli pasif teratas (lawan agresor jual), tiap item berisi `broker`, `lot`, `foreign`\n    - pass_sell: 10 broker penjual pasif teratas (lawan agresor beli), tiap item berisi `broker`, `lot`, `foreign`\n    - net: 10 broker dengan selisih beli-jual (absolut) terbesar, tiap item berisi `broker`, `buy`, `sell`, `net` (beli dikurangi jual, lot), `foreign`\n\n    Update: Real-time\n\n    Terbatas untuk data 2 tahun terakhir\n    Data Awal: 2010-01-01 [ENTERPRISE]\n\n    ---\n    [English]\n\n    Get the brokers behind the trades of one time window (e.g. one candle) on a trading day: aggressor and passive sides, net per broker, and foreign lot totals. Regular board (RG) only, with a known trade side.\n\n    The window is minute-aligned: `timefrom` at second :00, `timeto` at second :59 (inclusive), at most 1 hour. Format `HH:MM:SS` or `HH:MM`; anything else is rejected with 422.\n\n    Response:\n    - aggr_buy_lot: Total aggressive buy (HAKA) lots in the window\n    - aggr_sell_lot: Total aggressive sell (HAKI) lots in the window\n    - foreign_buy_lot: Total lots bought by foreign investors\n    - foreign_sell_lot: Total lots sold by foreign investors\n    - aggr_buy: Top 10 aggressive buying brokers, each item contains `broker`, `lot`, `foreign`\n    - aggr_sell: Top 10 aggressive selling brokers, each item contains `broker`, `lot`, `foreign`\n    - pass_buy: Top 10 passive buying brokers (counterparties of aggressive sells), each item contains `broker`, `lot`, `foreign`\n    - pass_sell: Top 10 passive selling brokers (counterparties of aggressive buys), each item contains `broker`, `lot`, `foreign`\n    - net: Top 10 brokers by absolute buy-minus-sell, each item contains `broker`, `buy`, `sell`, `net` (buy minus sell, lots), `foreign`\n\n    Update: Real-time\n\n    Limited to data for the last 2 years\n    Initial Data: 2010-01-01 [ENTERPRISE]\n    ",
+        "externalDocs": {
+          "url": "https://invezgo.com/id/analysis/realtime/BBCA?date=2025-01-02&scope=volume&range=5",
+          "description": "Lihat contoh penggunaan di website Invezgo"
+        },
+        "operationId": "AnalysisController_candleBrokers",
+        "parameters": [
+          {
+            "name": "code",
+            "required": true,
+            "in": "path",
+            "description": "Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`.",
+            "schema": {
+              "minLength": 4,
+              "maxLength": 10,
+              "example": "BBCA",
+              "type": "string"
+            }
+          },
+          {
+            "name": "date",
+            "required": true,
+            "in": "query",
+            "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong.",
+            "schema": {
+              "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "example": "2024-12-30",
+              "type": "string"
+            }
+          },
+          {
+            "name": "timefrom",
+            "required": true,
+            "in": "query",
+            "description": "Awal jendela waktu (`HH:MM` atau `HH:MM:SS`, WIB). Harus kelipatan menit penuh (detik `:00`).",
+            "schema": {
+              "pattern": "^\\d{2}:\\d{2}(:\\d{2})?$",
+              "example": "09:00:00",
+              "type": "string"
+            }
+          },
+          {
+            "name": "timeto",
+            "required": true,
+            "in": "query",
+            "description": "Akhir jendela waktu inklusif (`HH:MM` atau `HH:MM:SS`, WIB). Harus berakhir di detik `:59`, tidak lebih awal dari `timefrom`, dan maksimal 1 jam dari `timefrom`.",
+            "schema": {
+              "pattern": "^\\d{2}:\\d{2}(:\\d{2})?$",
+              "example": "09:04:59",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Rincian broker pada jendela waktu lengkap dan tersedia (daftar kosong bila tidak ada transaksi pada jendela)",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisController_candleBrokersResponse"
+                },
+                "example": {
+                  "aggr_buy_lot": 5200,
+                  "aggr_sell_lot": 4310,
+                  "foreign_buy_lot": 1800,
+                  "foreign_sell_lot": 2050,
+                  "aggr_buy": [
+                    {
+                      "broker": "YP",
+                      "lot": 1500,
+                      "foreign": false
+                    },
+                    {
+                      "broker": "CC",
+                      "lot": 900,
+                      "foreign": false
+                    }
+                  ],
+                  "aggr_sell": [
+                    {
+                      "broker": "BK",
+                      "lot": 1700,
+                      "foreign": true
+                    },
+                    {
+                      "broker": "PD",
+                      "lot": 800,
+                      "foreign": false
+                    }
+                  ],
+                  "pass_buy": [
+                    {
+                      "broker": "KZ",
+                      "lot": 1200,
+                      "foreign": true
+                    },
+                    {
+                      "broker": "YP",
+                      "lot": 700,
+                      "foreign": false
+                    }
+                  ],
+                  "pass_sell": [
+                    {
+                      "broker": "AK",
+                      "lot": 1400,
+                      "foreign": true
+                    },
+                    {
+                      "broker": "CC",
+                      "lot": 650,
+                      "foreign": false
+                    }
+                  ],
+                  "net": [
+                    {
+                      "broker": "YP",
+                      "buy": 2200,
+                      "sell": 600,
+                      "net": 1600,
+                      "foreign": false
+                    },
+                    {
+                      "broker": "BK",
+                      "buy": 300,
+                      "sell": 1900,
+                      "net": -1600,
+                      "foreign": true
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key tidak dikirim, tidak valid, atau sudah kedaluwarsa - pastikan header `Authorization: Bearer <api_key>` sudah benar",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "message": "Authentication required",
+                  "error": "Unauthorized",
+                  "statusCode": 401,
+                  "timestamp": "2026-10-17T03:15:42.118Z",
+                  "path": "/analysis/candle-brokers/BB?date=2026-10-16&timefrom=09:00:00&timeto=09:04:59",
+                  "requestId": "0f8b6c2e-7a1d-4c39-9b52-3e6f1d2a8c47"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Paket langganan Anda tidak mencakup endpoint ini - silakan upgrade paket langganan",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "message": "Starter role user only",
+                  "error": "Payment Required",
+                  "statusCode": 402,
+                  "timestamp": "2026-10-17T03:15:42.118Z",
+                  "path": "/analysis/candle-brokers/BB?date=2026-10-16&timefrom=09:00:00&timeto=09:04:59",
+                  "requestId": "0f8b6c2e-7a1d-4c39-9b52-3e6f1d2a8c47"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Parameter permintaan tidak valid - lihat field `message` untuk parameter yang perlu diperbaiki",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "message": "`timeto`: timeto must be at or after timefrom, at most 3600 seconds apart, on whole minutes (HH:MM:00 to HH:MM:59)",
+                  "error": "Unprocessable Entity",
+                  "statusCode": 422,
+                  "timestamp": "2026-10-17T03:15:42.118Z",
+                  "path": "/analysis/candle-brokers/BBCA?date=2026-10-16&timefrom=09:00:00&timeto=09:30:30",
+                  "requestId": "0f8b6c2e-7a1d-4c39-9b52-3e6f1d2a8c47"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Batas permintaan per menit atau kuota bulanan terlampaui - tunggu sesuai header `Retry-After` atau upgrade paket langganan",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              },
+              "Retry-After": {
+                "$ref": "#/components/headers/Retry-After"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "statusCode": 429,
+                  "message": "Too many requests: the ADVANCE plan allows 250 requests per minute on this endpoint. Try again in 57 seconds.",
+                  "error": "Too Many Requests"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Terjadi kesalahan pada server - silakan coba lagi; bila berlanjut, hubungi support dengan menyertakan `requestId`",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "statusCode": 500,
+                  "timestamp": "2026-10-16T02:15:30.123Z",
+                  "path": "/analysis/candle-brokers/BB?date=2026-10-16&timefrom=09:00:00&timeto=09:04:59",
+                  "requestId": "8f14e45f-ceea-4c7a-9d2b-1c0d5f6e7a8b",
+                  "message": "Internal server error",
+                  "error": "Internal Server Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Data sementara tidak tersedia - silakan coba beberapa saat lagi",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "message": "Candle brokers data is not available",
+                  "error": "Service Unavailable",
+                  "statusCode": 503,
+                  "timestamp": "2026-10-17T03:15:42.118Z",
+                  "path": "/analysis/candle-brokers/BB?date=2026-10-16&timefrom=09:00:00&timeto=09:04:59",
+                  "requestId": "0f8b6c2e-7a1d-4c39-9b52-3e6f1d2a8c47"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "summary": "Stock Candle Brokers",
+        "tags": [
+          "Indonesia Stock Data API"
+        ]
+      }
+    },
+    "/analysis/footprint/{code}": {
+      "get": {
+        "description": "\n    Mendapatkan footprint satu hari bursa: volume transaksi per menit per harga, dipisah sisi agresor (BUY = HAKA, SELL = HAKI; sisi ditentukan dari `action`), hanya papan reguler (RG).\n\n    Respons:\n    - minutes: Daftar menit (yang memiliki transaksi) diurutkan menaik, tiap item berisi:\n      - time: Menit transaksi (format HH:MM, WIB)\n      - rows: Daftar harga pada menit itu, diurutkan menurut harga menaik, tiap item berisi:\n        - price: Harga (Rupiah)\n        - buy_lot: Total lot agresor beli\n        - sell_lot: Total lot agresor jual\n        - buy_value: Total nilai agresor beli (Rupiah)\n        - sell_value: Total nilai agresor jual (Rupiah)\n\n    Hari tanpa data transaksi sama sekali menghasilkan 503; `{\"minutes\": []}` hanya bila ada transaksi tetapi tidak ada yang papan reguler (RG) dengan sisi agresor yang dapat ditentukan.\n\n    Update: Real-time\n\n    Terbatas untuk data 2 tahun terakhir\n    Data Awal: 2010-01-01 [ENTERPRISE]\n\n    ---\n    [English]\n\n    Get the footprint of one trading day: traded volume per minute per price, split by aggressor side (BUY = HAKA, SELL = HAKI; the side comes from `action`), regular board (RG) only.\n\n    Response:\n    - minutes: Minutes that have trades, in ascending order, each item contains:\n      - time: Trade minute (HH:MM, WIB)\n      - rows: Prices within that minute, in ascending price order, each item contains:\n        - price: Price (Rupiah)\n        - buy_lot: Total aggressor-buy lots\n        - sell_lot: Total aggressor-sell lots\n        - buy_value: Total aggressor-buy value (Rupiah)\n        - sell_value: Total aggressor-sell value (Rupiah)\n\n    A day with no trade data at all returns 503; `{\"minutes\": []}` only when trades exist but none are regular board (RG) with a determinable aggressor side.\n\n    Update: Real-time\n\n    Limited to data for the last 2 years\n    Initial Data: 2010-01-01 [ENTERPRISE]\n    ",
+        "externalDocs": {
+          "url": "https://invezgo.com/id/analysis/realtime/BBCA?date=2025-01-02&scope=volume&range=5",
+          "description": "Lihat contoh penggunaan di website Invezgo"
+        },
+        "operationId": "AnalysisController_footprint",
+        "parameters": [
+          {
+            "name": "code",
+            "required": true,
+            "in": "path",
+            "description": "Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`.",
+            "schema": {
+              "minLength": 4,
+              "maxLength": 10,
+              "example": "BBCA",
+              "type": "string"
+            }
+          },
+          {
+            "name": "date",
+            "required": true,
+            "in": "query",
+            "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong.",
+            "schema": {
+              "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "example": "2024-12-30",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Footprint per menit per harga lengkap dan tersedia",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisController_footprintResponse"
+                },
+                "example": {
+                  "minutes": [
+                    {
+                      "time": "09:00",
+                      "rows": [
+                        {
+                          "price": 9500,
+                          "buy_lot": 120,
+                          "sell_lot": 45,
+                          "buy_value": 1140000000,
+                          "sell_value": 427500000
+                        },
+                        {
+                          "price": 9525,
+                          "buy_lot": 30,
+                          "sell_lot": 0,
+                          "buy_value": 285750000,
+                          "sell_value": 0
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key tidak dikirim, tidak valid, atau sudah kedaluwarsa - pastikan header `Authorization: Bearer <api_key>` sudah benar",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "message": "Authentication required",
+                  "error": "Unauthorized",
+                  "statusCode": 401,
+                  "timestamp": "2026-10-17T03:15:42.118Z",
+                  "path": "/analysis/footprint/BB?date=2026-10-16",
+                  "requestId": "0f8b6c2e-7a1d-4c39-9b52-3e6f1d2a8c47"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Paket langganan Anda tidak mencakup endpoint ini - silakan upgrade paket langganan",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "message": "Starter role user only",
+                  "error": "Payment Required",
+                  "statusCode": 402,
+                  "timestamp": "2026-10-17T03:15:42.118Z",
+                  "path": "/analysis/footprint/BB?date=2026-10-16",
+                  "requestId": "0f8b6c2e-7a1d-4c39-9b52-3e6f1d2a8c47"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Parameter permintaan tidak valid - lihat field `message` untuk parameter yang perlu diperbaiki",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "message": "`code`: Stock code must be at least 4 characters",
+                  "error": "Unprocessable Entity",
+                  "statusCode": 422,
+                  "timestamp": "2026-10-17T03:15:42.118Z",
+                  "path": "/analysis/footprint/BB?date=2026-10-16",
+                  "requestId": "0f8b6c2e-7a1d-4c39-9b52-3e6f1d2a8c47"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Batas permintaan per menit atau kuota bulanan terlampaui - tunggu sesuai header `Retry-After` atau upgrade paket langganan",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              },
+              "Retry-After": {
+                "$ref": "#/components/headers/Retry-After"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "statusCode": 429,
+                  "message": "Too many requests: the ADVANCE plan allows 250 requests per minute on this endpoint. Try again in 57 seconds.",
+                  "error": "Too Many Requests"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Terjadi kesalahan pada server - silakan coba lagi; bila berlanjut, hubungi support dengan menyertakan `requestId`",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "statusCode": 500,
+                  "timestamp": "2026-10-16T02:15:30.123Z",
+                  "path": "/analysis/footprint/BB?date=2026-10-16",
+                  "requestId": "8f14e45f-ceea-4c7a-9d2b-1c0d5f6e7a8b",
+                  "message": "Internal server error",
+                  "error": "Internal Server Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Data sementara tidak tersedia (mis. tidak ada data transaksi sama sekali pada tanggal tersebut) - silakan coba beberapa saat lagi",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "message": "Footprint data is not available",
+                  "error": "Service Unavailable",
+                  "statusCode": 503,
+                  "timestamp": "2026-10-17T03:15:42.118Z",
+                  "path": "/analysis/footprint/BB?date=2026-10-16",
+                  "requestId": "0f8b6c2e-7a1d-4c39-9b52-3e6f1d2a8c47"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "summary": "[REALTIME] Stock Footprint",
         "tags": [
           "Indonesia Stock Data API"
         ]
@@ -18526,7 +19408,7 @@
     },
     "/analysis/flow-of-funds/{code}": {
       "get": {
-        "description": "Mendapatkan arus dana laba rugi (flow of funds / Sankey) perusahaan per periode: rincian pendapatan per produk/jasa, beban pokok dan rinciannya, beban usaha, laba usaha, laba sebelum pajak, pajak, laba bersih, hingga laba yang diatribusikan ke entitas induk.\n\nStruktur dan arah arus mengikuti arc kalkulasi taksonomi XBRL IDX template industri emiten. Rincian pendapatan berasal dari catatan pendapatan per tipe dan rincian beban pokok dari catatan beban pokok penjualan.\n\nSetiap periode ditampilkan kumulatif sejak awal tahun buku (year to date), sesuai penyampaian resmi laporan keuangan emiten di IDX dan sama dengan financial-statement: Q1 = 3 bulan, Q2 = 6 bulan, Q3 = 9 bulan, FY = 12 bulan; nilai tidak dikurangi periode sebelumnya. type=Q memuat laporan kuartalan (Q1-Q3) tanpa laporan tahunan.\n\nRespons:\n- columns: Daftar periode dari yang terbaru (label, year, period)\n- role: Kode role laba rugi taksonomi IDX yang dipakai, contoh \"1321000\"\n- sector: Template industri (general, property, infrastructure, financesharia, securities, insurance, financing)\n- currency: Mata uang nilai (IDR)\n- periods: Arus dana per periode, urutan sama dengan `columns`, tiap item berisi:\n  - label, year, period: Periode laporan, contoh \"Q2 2026\" (6 bulan) atau \"FY 2025\"\n  - basis: quarter (Q1, 3 bulan), ytd (Q2/Q3, kumulatif sejak awal tahun buku), annual (FY)\n  - nodes: Simpul (id, concept taksonomi, label_id, label_en, kind: revenue|cost|income|profit|loss|offset, value)\n  - links: Arus antar simpul (source, target, value > 0); tiap simpul seimbang (masuk = keluar)\n  - bridge: Jembatan laba usaha ke laba bersih (id, label_id, label_en, kind: total|delta, value)\n  - checks: Rekonsiliasi rincian terhadap laporan: statement, segments, cogs (ok, residual, mismatch, none) dan unmapped_rows\n\nUpdate: Real-time sesuai laporan masing-masing perusahaan\n\nTerbatas untuk data 2 tahun terakhir\nData Awal: 2020-01-01 [ENTERPRISE]\n\n---\n[English]\n\nGet a company's income statement flow of funds (Sankey) per period: revenue by product/service, cost of revenue and its breakdown, operating expenses, operating profit, profit before tax, tax, net profit and profit attributable to the parent.\n\nThe structure and direction of every flow follow the calculation arcs of the issuer's IDX XBRL taxonomy industry template. Revenue detail comes from the revenue-by-type note and cost detail from the cost of goods sold note.\n\nEach period is cumulative from the start of the fiscal year (year to date), as officially filed with IDX and the same as financial-statement: Q1 = 3 months, Q2 = 6 months, Q3 = 9 months, FY = 12 months; values are not netted against the previous period. type=Q lists the quarterly reports (Q1-Q3) without the annual report.\n\nResponse:\n- columns: Periods from the latest (label, year, period)\n- role: IDX taxonomy income statement role used, e.g. \"1321000\"\n- sector: Industry template (general, property, infrastructure, financesharia, securities, insurance, financing)\n- currency: Currency of the values (IDR)\n- periods: Flow of funds per period, same order as `columns`, each item contains:\n  - label, year, period: Report period, e.g. \"Q2 2026\" (6 months) or \"FY 2025\"\n  - basis: quarter (Q1, 3 months), ytd (Q2/Q3, cumulative from the start of the fiscal year), annual (FY)\n  - nodes: Nodes (id, taxonomy concept, label_id, label_en, kind: revenue|cost|income|profit|loss|offset, value)\n  - links: Flows between nodes (source, target, value > 0); every node balances (in = out)\n  - bridge: Operating profit to net profit bridge (id, label_id, label_en, kind: total|delta, value)\n  - checks: Reconciliation of the detail against the statement: statement, segments, cogs (ok, residual, mismatch, none) and unmapped_rows\n\nUpdate: Real-time according to each company's report\n\nLimited to data for the last 2 years\nInitial Data: 2020-01-01 [ENTERPRISE]",
+        "description": "\n    Mendapatkan arus dana laba rugi (flow of funds / Sankey) perusahaan per periode: rincian pendapatan per produk/jasa, beban pokok dan rinciannya, beban usaha, laba usaha, laba sebelum pajak, pajak, laba bersih, hingga laba yang diatribusikan ke entitas induk.\n\n    Periode laporan bersifat kumulatif sejak awal tahun buku (year to date), sesuai penyampaian resmi laporan keuangan emiten di IDX dan sama dengan financial-statement: Q1 = 3 bulan, Q2 = 6 bulan, Q3 = 9 bulan, FY = 12 bulan; nilai tidak dikurangi periode sebelumnya.\n\n    Respons:\n    - columns: Daftar periode laporan dari yang terbaru, maksimal `limit` periode, tiap item berisi:\n      - label: Label periode, contoh \"Q2 2026\" atau \"FY 2025\"\n      - year: Tahun fiskal\n      - period: Kode periode (FY, Q1, Q2, Q3, Q4)\n    - role: Kode role laba rugi taksonomi IDX yang dipakai, contoh \"1311000\"\n    - sector: Template industri (general, property, infrastructure, financesharia, securities, insurance, financing)\n    - currency: Mata uang nilai (IDR)\n    - periods: Arus dana per periode, urutan sama dengan `columns`, tiap item berisi:\n      - label: Label periode, contoh \"Q2 2026\" atau \"FY 2025\"\n      - year: Tahun fiskal\n      - period: Kode periode (FY, Q1, Q2, Q3, Q4)\n      - basis: Dasar periode: quarter (Q1, 3 bulan), ytd (kumulatif sejak awal tahun buku, mis. Q2 = 6 bulan), annual (FY)\n      - nodes: Simpul diagram Sankey, tiap item berisi:\n        - id: ID simpul\n        - concept: Konsep taksonomi IDX; null jika simpul bukan konsep taksonomi\n        - label_id: Nama simpul dalam Bahasa Indonesia\n        - label_en: Nama simpul dalam Bahasa Inggris\n        - kind: Jenis simpul (revenue, cost, income, profit, loss, offset)\n        - value: Nilai simpul (Rupiah)\n      - links: Arus antar simpul; setiap simpul seimbang (masuk = keluar), tiap item berisi:\n        - source: ID simpul asal\n        - target: ID simpul tujuan\n        - value: Nilai arus (Rupiah, selalu > 0)\n      - bridge: Jembatan laba usaha ke laba bersih, tiap item berisi:\n        - id: ID pos\n        - label_id: Nama pos dalam Bahasa Indonesia\n        - label_en: Nama pos dalam Bahasa Inggris\n        - kind: total = subtotal laba, delta = kontribusi pos di antara dua subtotal\n        - value: Nilai pos (Rupiah; delta negatif berarti mengurangi laba)\n      - checks: Rekonsiliasi rincian terhadap laporan, berisi:\n        - statement: ok, atau residual jika rincian tidak menjumlah ke total laporan\n        - segments: Rincian pendapatan per tipe: ok, residual, atau none jika tidak ada catatan\n        - cogs: Rincian beban pokok: ok, residual, mismatch (berbeda dengan catatan), atau none jika tidak ada catatan\n        - attribution: mismatch jika laba yang diatribusikan tidak menjumlah ke laba bersih (hanya muncul pada kondisi ini)\n        - sign_corrected: Jumlah nilai yang tandanya dikoreksi (hanya muncul jika ada)\n        - unmapped_rows: Jumlah baris laporan yang tidak terpetakan ke taksonomi\n\n    Update: Real-time sesuai laporan masing-masing perusahaan\n\n    Terbatas untuk data 2 tahun terakhir\n    Data Awal: 2020-01-01 [ENTERPRISE]\n\n    Catatan:\n    - Struktur dan arah arus mengikuti arc kalkulasi taksonomi XBRL IDX sesuai template industri emiten\n    - Rincian pendapatan berasal dari catatan pendapatan per tipe, rincian beban pokok dari catatan beban pokok penjualan\n    - type=Q memuat seluruh laporan kuartalan tanpa laporan tahunan (FY)\n\n    ---\n    [English]\n\n    Get a company's income statement flow of funds (Sankey) per period: revenue by product/service, cost of revenue and its breakdown, operating expenses, operating profit, profit before tax, tax, net profit and profit attributable to the parent.\n\n    Report periods are cumulative from the start of the fiscal year (year to date), as officially filed with IDX and the same as financial-statement: Q1 = 3 months, Q2 = 6 months, Q3 = 9 months, FY = 12 months; values are not netted against the previous period.\n\n    Response:\n    - columns: List of report periods from the latest, up to `limit` periods, each item contains:\n      - label: Period label, e.g. \"Q2 2026\" or \"FY 2025\"\n      - year: Fiscal year\n      - period: Period code (FY, Q1, Q2, Q3, Q4)\n    - role: IDX taxonomy income statement role used, e.g. \"1311000\"\n    - sector: Industry template (general, property, infrastructure, financesharia, securities, insurance, financing)\n    - currency: Currency of the values (IDR)\n    - periods: Flow of funds per period, same order as `columns`, each item contains:\n      - label: Period label, e.g. \"Q2 2026\" or \"FY 2025\"\n      - year: Fiscal year\n      - period: Period code (FY, Q1, Q2, Q3, Q4)\n      - basis: Period basis: quarter (Q1, 3 months), ytd (cumulative from the start of the fiscal year, e.g. Q2 = 6 months), annual (FY)\n      - nodes: Sankey diagram nodes, each item contains:\n        - id: Node ID\n        - concept: IDX taxonomy concept; null if the node is not a taxonomy concept\n        - label_id: Node name in Indonesian\n        - label_en: Node name in English\n        - kind: Node type (revenue, cost, income, profit, loss, offset)\n        - value: Node value (Rupiah)\n      - links: Flows between nodes; every node balances (in = out), each item contains:\n        - source: Source node ID\n        - target: Target node ID\n        - value: Flow value (Rupiah, always > 0)\n      - bridge: Operating profit to net profit bridge, each item contains:\n        - id: Item ID\n        - label_id: Item name in Indonesian\n        - label_en: Item name in English\n        - kind: total = profit subtotal, delta = item contribution between two subtotals\n        - value: Item value (Rupiah; a negative delta reduces profit)\n      - checks: Reconciliation of the detail against the statement, contains:\n        - statement: ok, or residual if the detail does not add up to the statement total\n        - segments: Revenue-by-type detail: ok, residual, or none if there is no note\n        - cogs: Cost of revenue detail: ok, residual, mismatch (differs from the note), or none if there is no note\n        - attribution: mismatch if the attributed profit does not add up to net profit (only present in that case)\n        - sign_corrected: Number of values whose sign was corrected (only present when any)\n        - unmapped_rows: Number of statement rows not mapped to the taxonomy\n\n    Update: Real-time according to each company's report\n\n    Limited to data for the last 2 years\n    Initial Data: 2020-01-01 [ENTERPRISE]\n\n    Notes:\n    - The structure and direction of every flow follow the calculation arcs of the issuer's IDX XBRL taxonomy industry template\n    - Revenue detail comes from the revenue-by-type note, cost detail from the cost of goods sold note\n    - type=Q lists every quarterly report without the annual report (FY)\n    ",
         "operationId": "AnalysisController_flowOfFunds",
         "parameters": [
           {
@@ -18608,7 +19490,7 @@
                       "label": "Q3 2026",
                       "year": 2026,
                       "period": "Q3",
-                      "basis": "quarter",
+                      "basis": "ytd",
                       "nodes": [
                         {
                           "id": "ProfitLoss",
@@ -18962,7 +19844,6 @@
                       ],
                       "checks": {
                         "unmapped_rows": 0,
-                        "reclassified": 1,
                         "statement": "ok",
                         "segments": "none",
                         "cogs": "ok"
@@ -19519,14 +20400,14 @@
     },
     "/batch/order-book/{code}": {
       "get": {
-        "description": "\n    Mendapatkan data order book untuk beberapa saham sekaligus dalam 1 request (maksimal 10 kode untuk paket MAX, 25 kode untuk paket ELITE).\n\n    Mode Pengambilan Data:\n    - Realtime: Tanpa parameter date/time - menggunakan data realtime; bila belum tersedia menggunakan data terbaru\n    - Historis: Dengan parameter date dan time - mengambil data order book pada menit tersebut (WIB); bid dan offer kosong bila tidak ada\n\n    Respons (array, satu item per kode):\n    - code: Kode saham (diberi akhiran pasar bila market bukan RG, mis. BBCANG)\n    - bid: Daftar level antrian beli, urut dari level 1 (harga terbaik); kunci tiap item memakai nomor level n:\n      - bid<n>price: Harga bid level n (Rupiah)\n      - bid<n>lot: Jumlah lot pada level n\n      - bid<n>freq: Jumlah order pada level n\n    - offer: Daftar level antrian jual, urut dari level 1 (harga terbaik); kunci tiap item memakai nomor level n:\n      - offer<n>price: Harga offer level n (Rupiah)\n      - offer<n>lot: Jumlah lot pada level n\n      - offer<n>freq: Jumlah order pada level n\n\n    Parameter Historis:\n    - date: Tanggal dalam format YYYY-MM-DD (opsional, data tersedia mulai 2026-03-25)\n    - time: Waktu WIB dalam format HH:MM dengan presisi menit (opsional)\n    - Catatan: isi date dan time bersamaan untuk data historis; bila hanya salah satu yang diisi, menggunakan data terbaru\n\n    Akses & Batasan:\n    - Hanya untuk API Key dengan paket MAX atau ELITE\n    - Maksimal kode per request: 10 untuk paket MAX, 25 untuk paket ELITE\n\n    Update: Real-time (tanpa date/time) atau Historical (dengan date/time)\n\n    ---\n    [English]\n\n    Get order book data for multiple stocks at once in a single request (up to 10 codes on the MAX plan, 25 on the ELITE plan).\n\n    Data Retrieval Modes:\n    - Realtime: Without date/time parameters - uses realtime data; falls back to the latest data when it is not available yet\n    - Historical: With date and time parameters - retrieves order book data at that exact minute (WIB); bid and offer are empty when there is none\n\n    Response (array, one item per code):\n    - code: Stock code (with the market suffix when market is not RG, e.g. BBCANG)\n    - bid: List of buy queue levels, ordered from level 1 (best price); each item's keys use the level number n:\n      - bid<n>price: Bid price at level n (Rupiah)\n      - bid<n>lot: Number of lots at level n\n      - bid<n>freq: Number of orders at level n\n    - offer: List of sell queue levels, ordered from level 1 (best price); each item's keys use the level number n:\n      - offer<n>price: Offer price at level n (Rupiah)\n      - offer<n>lot: Number of lots at level n\n      - offer<n>freq: Number of orders at level n\n\n    Historical Parameters:\n    - date: Date in YYYY-MM-DD format (optional, data available from 2026-03-25)\n    - time: WIB time in HH:MM format with minute precision (optional)\n    - Note: fill date and time together for historical data; when only one is filled, the latest data is used\n\n    Access & Limits:\n    - API Key only, on the MAX or ELITE plans\n    - Codes per request: up to 10 on the MAX plan, 25 on the ELITE plan\n\n    Update: Real-time (without date/time) or Historical (with date/time)\n    ",
+        "description": "\n    Mendapatkan data order book untuk beberapa saham sekaligus dalam 1 request (maksimal 20 kode untuk paket MAX, 50 kode untuk paket ELITE).\n\n    Mode Pengambilan Data:\n    - Realtime: Tanpa parameter date/time - menggunakan data realtime; bila belum tersedia menggunakan data terbaru\n    - Historis: Dengan parameter date dan time - mengambil snapshot order book terdekat dengan waktu tersebut pada tanggal itu (WIB); bid dan offer kosong bila tanggal itu tidak ada data\n\n    Respons (array, satu item per kode):\n    - code: Kode saham (diberi akhiran pasar bila market bukan RG, mis. BBCANG)\n    - date: Waktu data (WIB). Saat realtime berisi waktu data diambil; selain itu waktu data tercatat. null bila data tidak ada\n    - bid: Daftar level antrian beli, urut dari level 1 (harga terbaik); kunci tiap item memakai nomor level n:\n      - bid<n>price: Harga bid level n (Rupiah)\n      - bid<n>lot: Jumlah lot pada level n\n      - bid<n>freq: Jumlah order pada level n\n    - offer: Daftar level antrian jual, urut dari level 1 (harga terbaik); kunci tiap item memakai nomor level n:\n      - offer<n>price: Harga offer level n (Rupiah)\n      - offer<n>lot: Jumlah lot pada level n\n      - offer<n>freq: Jumlah order pada level n\n\n    Parameter Historis:\n    - date: Tanggal dalam format YYYY-MM-DD (opsional, data tersedia mulai 2026-03-25)\n    - time: Waktu WIB dalam format HH:MM atau HH:MM:SS (opsional); snapshot terdekat pada tanggal tersebut\n    - Catatan: isi date dan time bersamaan untuk data historis; bila hanya salah satu yang diisi, menggunakan data terbaru\n\n    Akses & Batasan:\n    - Hanya untuk API Key dengan paket MAX atau ELITE\n    - Maksimal kode per request: 20 untuk paket MAX, 50 untuk paket ELITE\n\n    Update: Real-time (tanpa date/time) atau Historical (dengan date/time)\n\n    ---\n    [English]\n\n    Get order book data for multiple stocks at once in a single request (up to 20 codes on the MAX plan, 50 on the ELITE plan).\n\n    Data Retrieval Modes:\n    - Realtime: Without date/time parameters - uses realtime data; falls back to the latest data when it is not available yet\n    - Historical: With date and time parameters - retrieves the order book snapshot nearest to that time on that date (WIB); bid and offer are empty when that date has no data\n\n    Response (array, one item per code):\n    - code: Stock code (with the market suffix when market is not RG, e.g. BBCANG)\n    - date: Time of the data (WIB). For realtime data, when it was retrieved; otherwise when it was recorded. null when there is no data\n    - bid: List of buy queue levels, ordered from level 1 (best price); each item's keys use the level number n:\n      - bid<n>price: Bid price at level n (Rupiah)\n      - bid<n>lot: Number of lots at level n\n      - bid<n>freq: Number of orders at level n\n    - offer: List of sell queue levels, ordered from level 1 (best price); each item's keys use the level number n:\n      - offer<n>price: Offer price at level n (Rupiah)\n      - offer<n>lot: Number of lots at level n\n      - offer<n>freq: Number of orders at level n\n\n    Historical Parameters:\n    - date: Date in YYYY-MM-DD format (optional, data available from 2026-03-25)\n    - time: WIB time in HH:MM or HH:MM:SS format (optional); nearest snapshot on that date\n    - Note: fill date and time together for historical data; when only one is filled, the latest data is used\n\n    Access & Limits:\n    - API Key only, on the MAX or ELITE plans\n    - Codes per request: up to 20 on the MAX plan, 50 on the ELITE plan\n\n    Update: Real-time (without date/time) or Historical (with date/time)\n    ",
         "operationId": "BatchController_getOrderBookBatch",
         "parameters": [
           {
             "name": "code",
             "required": true,
             "in": "path",
-            "description": "Daftar kode saham yang dipisahkan `|` atau koma, mis. `BBCA|GOTO|TLKM`. Maksimal 10 kode (paket MAX) atau 25 kode (paket ELITE) per request.",
+            "description": "Daftar kode saham yang dipisahkan `|` atau koma, mis. `BBCA|GOTO|TLKM`. Maksimal 20 kode (paket MAX) atau 50 kode (paket ELITE) per request.",
             "schema": {
               "example": "BBCA|GOTO|TLKM",
               "type": "string"
@@ -19564,9 +20445,9 @@
             "name": "time",
             "required": false,
             "in": "query",
-            "description": "Jam order book dalam WIB, format `HH:mm` dengan presisi menit. Kirim bersama `date`.",
+            "description": "Jam order book dalam WIB, format `HH:mm` atau `HH:mm:ss`; diambil snapshot terdekat pada tanggal tersebut. Kirim bersama `date`.",
             "schema": {
-              "pattern": "^([01][0-9]|2[0-3]):([0-5][0-9])$",
+              "pattern": "^([01][0-9]|2[0-3]):([0-5][0-9])(:([0-5][0-9]))?$",
               "example": "09:30",
               "type": "string"
             }
@@ -19594,6 +20475,7 @@
                 "example": [
                   {
                     "code": "BBCA",
+                    "date": "2025-09-29T08:58:00.000Z",
                     "bid": [
                       {
                         "bid1price": 7750,
@@ -19611,6 +20493,7 @@
                   },
                   {
                     "code": "GOTO",
+                    "date": "2025-09-29T08:58:00.000Z",
                     "bid": [
                       {
                         "bid1price": 64,
@@ -19631,7 +20514,7 @@
             }
           },
           "400": {
-            "description": "Jumlah kode melebihi batas paket Anda - paket MAX maksimal 10 kode; upgrade ke ELITE untuk hingga 25 kode",
+            "description": "Jumlah kode melebihi batas paket Anda - paket MAX maksimal 20 kode; upgrade ke ELITE untuk hingga 50 kode",
             "headers": {
               "X-RateLimit-Limit": {
                 "$ref": "#/components/headers/X-RateLimit-Limit"
@@ -19649,7 +20532,7 @@
                   "$ref": "#/components/schemas/Error"
                 },
                 "example": {
-                  "message": "Role MAX hanya diperbolehkan maksimal 10 kode per request batch. Upgrade ke ELITE untuk unlock hingga 25 kode.",
+                  "message": "Role MAX hanya diperbolehkan maksimal 20 kode per request batch. Upgrade ke ELITE untuk unlock hingga 50 kode.",
                   "error": "Bad Request",
                   "statusCode": 400,
                   "timestamp": "2026-10-16T02:15:30.123Z",
@@ -19736,7 +20619,7 @@
                   "$ref": "#/components/schemas/Error"
                 },
                 "example": {
-                  "message": "`code`: Maksimal 25 kode saham/indeks yang diperbolehkan dalam satu request batch (10 untuk MAX, 25 untuk ELITE)",
+                  "message": "`code`: Maksimal 50 kode saham/indeks yang diperbolehkan dalam satu request batch (20 untuk MAX, 50 untuk ELITE)",
                   "error": "Unprocessable Entity",
                   "statusCode": 422,
                   "timestamp": "2026-10-16T02:15:30.123Z",
@@ -19847,14 +20730,14 @@
     },
     "/batch/intraday-data/{code}": {
       "get": {
-        "description": "\n    Mendapatkan data harga intraday ringkas untuk beberapa saham sekaligus dalam 1 request (maksimal 10 kode untuk paket MAX, 25 kode untuk paket ELITE).\n\n    Mode Pengambilan Data:\n    - Realtime: Tanpa parameter date - menggunakan data realtime (field yang belum tersedia tidak ditampilkan); bila belum tersedia menggunakan data harian terbaru\n    - Historis: Dengan parameter date - mengambil data harian pada tanggal tersebut\n    - Catatan: pada data harian, avg, prev, bid_*, offer_*, iep, dan iev bernilai null\n\n    Respons (array, satu item per kode):\n    - code: Kode saham (diberi akhiran pasar bila market bukan RG)\n    - open: Harga pembukaan (Rupiah)\n    - high: Harga tertinggi (Rupiah)\n    - low: Harga terendah (Rupiah)\n    - close: Harga terakhir/penutupan (Rupiah)\n    - avg: Harga rata-rata (Rupiah)\n    - volume: Volume transaksi (lembar)\n    - freq: Frekuensi transaksi (kali)\n    - value: Nilai transaksi (Rupiah)\n    - prev: Harga penutupan hari bursa sebelumnya (Rupiah)\n    - bid_price: Harga bid terbaik (Rupiah)\n    - bid_lot: Volume antrian pada bid terbaik\n    - bid_freq: Jumlah order pada bid terbaik\n    - offer_price: Harga offer terbaik (Rupiah)\n    - offer_lot: Volume antrian pada offer terbaik\n    - offer_freq: Jumlah order pada offer terbaik\n    - iep: Indicative Equilibrium Price saat pra-pembukaan/pra-penutupan (Rupiah)\n    - iev: Indicative Equilibrium Volume saat pra-pembukaan/pra-penutupan\n\n    Akses & Batasan:\n    - Hanya untuk API Key dengan paket MAX atau ELITE\n    - Maksimal kode per request: 10 untuk paket MAX, 25 untuk paket ELITE\n\n    Catatan:\n    - Kode tanpa data hanya berisi code dan close (null)\n\n    Update: Real-time (tanpa date) atau Historical (dengan date)\n\n    ---\n    [English]\n\n    Get compact intraday price data for multiple stocks at once in a single request (up to 10 codes on the MAX plan, 25 on the ELITE plan).\n\n    Data Retrieval Modes:\n    - Realtime: Without the date parameter - uses realtime data (fields that are not available are omitted); falls back to the latest daily data when it is not available yet\n    - Historical: With the date parameter - retrieves daily data on that date\n    - Note: in daily data, avg, prev, bid_*, offer_*, iep and iev are null\n\n    Response (array, one item per code):\n    - code: Stock code (with the market suffix when market is not RG)\n    - open: Opening price (Rupiah)\n    - high: Highest price (Rupiah)\n    - low: Lowest price (Rupiah)\n    - close: Last/closing price (Rupiah)\n    - avg: Average price (Rupiah)\n    - volume: Trading volume (shares)\n    - freq: Trade frequency (count)\n    - value: Trading value (Rupiah)\n    - prev: Previous trading day's closing price (Rupiah)\n    - bid_price: Best bid price (Rupiah)\n    - bid_lot: Queued volume at the best bid\n    - bid_freq: Number of orders at the best bid\n    - offer_price: Best offer price (Rupiah)\n    - offer_lot: Queued volume at the best offer\n    - offer_freq: Number of orders at the best offer\n    - iep: Indicative Equilibrium Price during pre-opening/pre-closing (Rupiah)\n    - iev: Indicative Equilibrium Volume during pre-opening/pre-closing\n\n    Access & Limits:\n    - API Key only, on the MAX or ELITE plans\n    - Codes per request: up to 10 on the MAX plan, 25 on the ELITE plan\n\n    Notes:\n    - A code without data contains only code and close (null)\n\n    Update: Real-time (without date) or Historical (with date)\n    ",
+        "description": "\n    Mendapatkan data harga intraday ringkas untuk beberapa saham sekaligus dalam 1 request (maksimal 20 kode untuk paket MAX, 50 kode untuk paket ELITE).\n\n    Mode Pengambilan Data:\n    - Realtime: Tanpa parameter date - menggunakan data realtime (field yang belum tersedia tidak ditampilkan); bila belum tersedia menggunakan data harian terbaru\n    - Historis: Dengan parameter date - mengambil data harian pada tanggal tersebut\n    - Catatan: pada data harian, avg, prev, bid_*, offer_*, iep, dan iev bernilai null\n\n    Respons (array, satu item per kode):\n    - code: Kode saham (diberi akhiran pasar bila market bukan RG)\n    - date: Waktu data (WIB). Saat realtime berisi waktu data diambil; selain itu pukul 16:15 (penutupan bursa) pada hari bursa tersebut. null bila data tidak ada\n    - open: Harga pembukaan (Rupiah)\n    - high: Harga tertinggi (Rupiah)\n    - low: Harga terendah (Rupiah)\n    - close: Harga terakhir/penutupan (Rupiah)\n    - avg: Harga rata-rata (Rupiah)\n    - volume: Volume transaksi (lembar)\n    - freq: Frekuensi transaksi (kali)\n    - value: Nilai transaksi (Rupiah)\n    - prev: Harga penutupan hari bursa sebelumnya (Rupiah)\n    - bid_price: Harga bid terbaik (Rupiah)\n    - bid_lot: Volume antrian pada bid terbaik\n    - bid_freq: Jumlah order pada bid terbaik\n    - offer_price: Harga offer terbaik (Rupiah)\n    - offer_lot: Volume antrian pada offer terbaik\n    - offer_freq: Jumlah order pada offer terbaik\n    - iep: Indicative Equilibrium Price saat pra-pembukaan/pra-penutupan (Rupiah)\n    - iev: Indicative Equilibrium Volume saat pra-pembukaan/pra-penutupan\n\n    Akses & Batasan:\n    - Hanya untuk API Key dengan paket MAX atau ELITE\n    - Maksimal kode per request: 20 untuk paket MAX, 50 untuk paket ELITE\n\n    Catatan:\n    - Kode tanpa data hanya berisi code, date (null), dan close (null)\n\n    Update: Real-time (tanpa date) atau Historical (dengan date)\n\n    ---\n    [English]\n\n    Get compact intraday price data for multiple stocks at once in a single request (up to 20 codes on the MAX plan, 50 on the ELITE plan).\n\n    Data Retrieval Modes:\n    - Realtime: Without the date parameter - uses realtime data (fields that are not available are omitted); falls back to the latest daily data when it is not available yet\n    - Historical: With the date parameter - retrieves daily data on that date\n    - Note: in daily data, avg, prev, bid_*, offer_*, iep and iev are null\n\n    Response (array, one item per code):\n    - code: Stock code (with the market suffix when market is not RG)\n    - date: Time of the data (WIB). For realtime data, when it was retrieved; otherwise 16:15 (market close) of that trading day. null when there is no data\n    - open: Opening price (Rupiah)\n    - high: Highest price (Rupiah)\n    - low: Lowest price (Rupiah)\n    - close: Last/closing price (Rupiah)\n    - avg: Average price (Rupiah)\n    - volume: Trading volume (shares)\n    - freq: Trade frequency (count)\n    - value: Trading value (Rupiah)\n    - prev: Previous trading day's closing price (Rupiah)\n    - bid_price: Best bid price (Rupiah)\n    - bid_lot: Queued volume at the best bid\n    - bid_freq: Number of orders at the best bid\n    - offer_price: Best offer price (Rupiah)\n    - offer_lot: Queued volume at the best offer\n    - offer_freq: Number of orders at the best offer\n    - iep: Indicative Equilibrium Price during pre-opening/pre-closing (Rupiah)\n    - iev: Indicative Equilibrium Volume during pre-opening/pre-closing\n\n    Access & Limits:\n    - API Key only, on the MAX or ELITE plans\n    - Codes per request: up to 20 on the MAX plan, 50 on the ELITE plan\n\n    Notes:\n    - A code without data contains only code, date (null) and close (null)\n\n    Update: Real-time (without date) or Historical (with date)\n    ",
         "operationId": "BatchController_getIntradayDataBatch",
         "parameters": [
           {
             "name": "code",
             "required": true,
             "in": "path",
-            "description": "Daftar kode saham yang dipisahkan `|` atau koma, mis. `BBCA|GOTO|TLKM`. Maksimal 10 kode (paket MAX) atau 25 kode (paket ELITE) per request.",
+            "description": "Daftar kode saham yang dipisahkan `|` atau koma, mis. `BBCA|GOTO|TLKM`. Maksimal 20 kode (paket MAX) atau 50 kode (paket ELITE) per request.",
             "schema": {
               "example": "BBCA|GOTO|TLKM",
               "type": "string"
@@ -19911,6 +20794,7 @@
                 "example": [
                   {
                     "code": "BBCA",
+                    "date": "2025-09-29T08:58:00.000Z",
                     "open": 8625,
                     "high": 8675,
                     "low": 8600,
@@ -19931,6 +20815,7 @@
                   },
                   {
                     "code": "GOTO",
+                    "date": "2025-09-29T08:58:00.000Z",
                     "open": 64,
                     "high": 66,
                     "low": 63,
@@ -19954,7 +20839,7 @@
             }
           },
           "400": {
-            "description": "Jumlah kode melebihi batas paket Anda - paket MAX maksimal 10 kode; upgrade ke ELITE untuk hingga 25 kode",
+            "description": "Jumlah kode melebihi batas paket Anda - paket MAX maksimal 20 kode; upgrade ke ELITE untuk hingga 50 kode",
             "headers": {
               "X-RateLimit-Limit": {
                 "$ref": "#/components/headers/X-RateLimit-Limit"
@@ -19972,7 +20857,7 @@
                   "$ref": "#/components/schemas/Error"
                 },
                 "example": {
-                  "message": "Role MAX hanya diperbolehkan maksimal 10 kode per request batch. Upgrade ke ELITE untuk unlock hingga 25 kode.",
+                  "message": "Role MAX hanya diperbolehkan maksimal 20 kode per request batch. Upgrade ke ELITE untuk unlock hingga 50 kode.",
                   "error": "Bad Request",
                   "statusCode": 400,
                   "timestamp": "2026-10-16T02:15:30.123Z",
@@ -20059,7 +20944,7 @@
                   "$ref": "#/components/schemas/Error"
                 },
                 "example": {
-                  "message": "`code`: Maksimal 25 kode saham/indeks yang diperbolehkan dalam satu request batch (10 untuk MAX, 25 untuk ELITE)",
+                  "message": "`code`: Maksimal 50 kode saham/indeks yang diperbolehkan dalam satu request batch (20 untuk MAX, 50 untuk ELITE)",
                   "error": "Unprocessable Entity",
                   "statusCode": 422,
                   "timestamp": "2026-10-16T02:15:30.123Z",
@@ -20170,14 +21055,14 @@
     },
     "/batch/intraday-index/{code}": {
       "get": {
-        "description": "\n    Mendapatkan data harga intraday ringkas untuk beberapa indeks sekaligus dalam 1 request (maksimal 10 kode untuk paket MAX, 25 kode untuk paket ELITE).\n\n    Mode Pengambilan Data:\n    - Realtime: Saat data realtime tersedia - menggunakan data realtime (field yang belum tersedia tidak ditampilkan)\n    - Data terakhir: Bila data realtime belum tersedia - menggunakan data harian hari bursa terakhir; prev bernilai null, positive/negative/neutral/suspend bernilai 0, dan market_value sama dengan value\n\n    Respons (array, satu item per kode):\n    - code: Kode indeks\n    - open: Nilai pembukaan indeks\n    - high: Nilai tertinggi indeks\n    - low: Nilai terendah indeks\n    - close: Nilai terakhir/penutupan indeks\n    - volume: Volume transaksi (lembar)\n    - freq: Frekuensi transaksi (kali)\n    - value: Nilai transaksi (Rupiah)\n    - prev: Nilai penutupan indeks hari bursa sebelumnya\n    - positive: Jumlah saham yang naik\n    - negative: Jumlah saham yang turun\n    - neutral: Jumlah saham yang tidak berubah\n    - suspend: Jumlah saham yang tidak diperdagangkan/disuspensi\n    - market_cap: Kapitalisasi pasar (Rupiah)\n    - market_value: Nilai pasar (Rupiah)\n\n    Akses & Batasan:\n    - Hanya untuk API Key dengan paket MAX atau ELITE\n    - Maksimal kode per request: 10 untuk paket MAX, 25 untuk paket ELITE\n\n    Catatan:\n    - Kode tanpa data hanya berisi code dan close (null)\n\n    Update: Real-time\n\n    ---\n    [English]\n\n    Get compact intraday data for multiple indexes at once in a single request (up to 10 codes on the MAX plan, 25 on the ELITE plan).\n\n    Data Retrieval Modes:\n    - Realtime: When realtime data is available - uses realtime data (fields that are not available are omitted)\n    - Latest: When realtime data is not available yet - uses the latest trading day's daily data; prev is null, positive/negative/neutral/suspend are 0 and market_value equals value\n\n    Response (array, one item per code):\n    - code: Index code\n    - open: Index opening value\n    - high: Index highest value\n    - low: Index lowest value\n    - close: Index last/closing value\n    - volume: Trading volume (shares)\n    - freq: Trade frequency (count)\n    - value: Trading value (Rupiah)\n    - prev: Index closing value on the previous trading day\n    - positive: Number of advancing stocks\n    - negative: Number of declining stocks\n    - neutral: Number of unchanged stocks\n    - suspend: Number of untraded/suspended stocks\n    - market_cap: Market capitalization (Rupiah)\n    - market_value: Market value (Rupiah)\n\n    Access & Limits:\n    - API Key only, on the MAX or ELITE plans\n    - Codes per request: up to 10 on the MAX plan, 25 on the ELITE plan\n\n    Notes:\n    - A code without data contains only code and close (null)\n\n    Update: Real-time\n    ",
+        "description": "\n    Mendapatkan data harga intraday ringkas untuk beberapa indeks sekaligus dalam 1 request (maksimal 20 kode untuk paket MAX, 50 kode untuk paket ELITE).\n\n    Mode Pengambilan Data:\n    - Realtime: Saat data realtime tersedia - menggunakan data realtime (field yang belum tersedia tidak ditampilkan)\n    - Data terakhir: Bila data realtime belum tersedia - menggunakan data harian hari bursa terakhir; prev bernilai null, positive/negative/neutral/suspend bernilai 0, dan market_value sama dengan value\n\n    Respons (array, satu item per kode):\n    - code: Kode indeks\n    - date: Waktu data (WIB). Saat realtime berisi waktu data diambil; selain itu pukul 16:15 (penutupan bursa) pada hari bursa tersebut. null bila data tidak ada\n    - open: Nilai pembukaan indeks\n    - high: Nilai tertinggi indeks\n    - low: Nilai terendah indeks\n    - close: Nilai terakhir/penutupan indeks\n    - volume: Volume transaksi (lembar)\n    - freq: Frekuensi transaksi (kali)\n    - value: Nilai transaksi (Rupiah)\n    - prev: Nilai penutupan indeks hari bursa sebelumnya\n    - positive: Jumlah saham yang naik\n    - negative: Jumlah saham yang turun\n    - neutral: Jumlah saham yang tidak berubah\n    - suspend: Jumlah saham yang tidak diperdagangkan/disuspensi\n    - market_cap: Kapitalisasi pasar (Rupiah)\n    - market_value: Nilai pasar (Rupiah)\n\n    Akses & Batasan:\n    - Hanya untuk API Key dengan paket MAX atau ELITE\n    - Maksimal kode per request: 20 untuk paket MAX, 50 untuk paket ELITE\n\n    Catatan:\n    - Kode tanpa data hanya berisi code, date (null), dan close (null)\n\n    Update: Real-time\n\n    ---\n    [English]\n\n    Get compact intraday data for multiple indexes at once in a single request (up to 20 codes on the MAX plan, 50 on the ELITE plan).\n\n    Data Retrieval Modes:\n    - Realtime: When realtime data is available - uses realtime data (fields that are not available are omitted)\n    - Latest: When realtime data is not available yet - uses the latest trading day's daily data; prev is null, positive/negative/neutral/suspend are 0 and market_value equals value\n\n    Response (array, one item per code):\n    - code: Index code\n    - date: Time of the data (WIB). For realtime data, when it was retrieved; otherwise 16:15 (market close) of that trading day. null when there is no data\n    - open: Index opening value\n    - high: Index highest value\n    - low: Index lowest value\n    - close: Index last/closing value\n    - volume: Trading volume (shares)\n    - freq: Trade frequency (count)\n    - value: Trading value (Rupiah)\n    - prev: Index closing value on the previous trading day\n    - positive: Number of advancing stocks\n    - negative: Number of declining stocks\n    - neutral: Number of unchanged stocks\n    - suspend: Number of untraded/suspended stocks\n    - market_cap: Market capitalization (Rupiah)\n    - market_value: Market value (Rupiah)\n\n    Access & Limits:\n    - API Key only, on the MAX or ELITE plans\n    - Codes per request: up to 20 on the MAX plan, 50 on the ELITE plan\n\n    Notes:\n    - A code without data contains only code, date (null) and close (null)\n\n    Update: Real-time\n    ",
         "operationId": "BatchController_getIntradayIndexBatch",
         "parameters": [
           {
             "name": "code",
             "required": true,
             "in": "path",
-            "description": "Daftar kode indeks yang dipisahkan `|` atau koma, mis. `COMPOSITE|LQ45|IDX30`. Maksimal 10 kode (paket MAX) atau 25 kode (paket ELITE) per request. Daftar indeks tersedia di `/analysis/list/index`.",
+            "description": "Daftar kode indeks yang dipisahkan `|` atau koma, mis. `COMPOSITE|LQ45|IDX30`. Maksimal 20 kode (paket MAX) atau 50 kode (paket ELITE) per request. Daftar indeks tersedia di `/analysis/list/index`.",
             "schema": {
               "example": "COMPOSITE|LQ45|IDX30",
               "type": "string"
@@ -20206,6 +21091,7 @@
                 "example": [
                   {
                     "code": "COMPOSITE",
+                    "date": "2025-09-29T08:58:00.000Z",
                     "open": 8027.83,
                     "high": 8296.94,
                     "low": 7481.99,
@@ -20223,6 +21109,7 @@
                   },
                   {
                     "code": "LQ45",
+                    "date": "2025-09-29T08:58:00.000Z",
                     "open": 880,
                     "high": 890,
                     "low": 875,
@@ -20243,7 +21130,7 @@
             }
           },
           "400": {
-            "description": "Jumlah kode melebihi batas paket Anda - paket MAX maksimal 10 kode; upgrade ke ELITE untuk hingga 25 kode",
+            "description": "Jumlah kode melebihi batas paket Anda - paket MAX maksimal 20 kode; upgrade ke ELITE untuk hingga 50 kode",
             "headers": {
               "X-RateLimit-Limit": {
                 "$ref": "#/components/headers/X-RateLimit-Limit"
@@ -20261,7 +21148,7 @@
                   "$ref": "#/components/schemas/Error"
                 },
                 "example": {
-                  "message": "Role MAX hanya diperbolehkan maksimal 10 kode per request batch. Upgrade ke ELITE untuk unlock hingga 25 kode.",
+                  "message": "Role MAX hanya diperbolehkan maksimal 20 kode per request batch. Upgrade ke ELITE untuk unlock hingga 50 kode.",
                   "error": "Bad Request",
                   "statusCode": 400,
                   "timestamp": "2026-10-16T02:15:30.123Z",
@@ -20348,7 +21235,7 @@
                   "$ref": "#/components/schemas/Error"
                 },
                 "example": {
-                  "message": "`code`: Maksimal 25 kode saham/indeks yang diperbolehkan dalam satu request batch (10 untuk MAX, 25 untuk ELITE)",
+                  "message": "`code`: Maksimal 50 kode saham/indeks yang diperbolehkan dalam satu request batch (20 untuk MAX, 50 untuk ELITE)",
                   "error": "Unprocessable Entity",
                   "statusCode": 422,
                   "timestamp": "2026-10-16T02:15:30.123Z",
@@ -26046,7 +26933,7 @@
                     "lot": 20,
                     "price": 3014.5150000000003,
                     "last": 2950,
-                    "value": 6029030,
+                    "value": 6029030.0,
                     "change": -2.1401452638318377,
                     "net": -129030.00000000064,
                     "subrow": [
@@ -26267,7 +27154,7 @@
                 },
                 "example": {
                   "total_value": 15309596.666666668,
-                  "market_value": 15700000,
+                  "market_value": 15700000.0,
                   "unrealized": 390403.3333333312,
                   "shares": [
                     {
@@ -26471,7 +27358,7 @@
     },
     "/alerts": {
       "post": {
-        "description": "\n    Membuat alert untuk mendapatkan notifikasi ketika saham mencapai formula tertentu.\n\n    Respons:\n    - message: Pesan sukses sesuai bahasa (Accept-Language), mis. \"Live Alert baru {name} berhasil ditambahkan\"\n\n    Catatan:\n    - Akun Telegram harus sudah terhubung\n    - Batas jumlah alert aktif per paket: TRIAL 2, BASIC 7, PRO 15, ULTRA 30; paket ADVANCE ke atas tidak dibatasi\n    - Formula diuji terlebih dahulu; jika tidak valid, alert tidak dibuat dan respons 400 berisi detail kesalahan formula\n    - Alert aktif sampai masa langganan Anda berakhir\n    - scope bernilai [\"public\"] jika tidak dikirim; category yang tidak dikirim berarti semua saham\n\n    ---\n    [English]\n\n    Create an alert to get notified when stocks meet a given formula.\n\n    Response:\n    - message: Success message in the requested language (Accept-Language), e.g. \"New Live Alert {name} added successfully\"\n\n    Notes:\n    - A Telegram account must be connected\n    - Active alert limit per plan: TRIAL 2, BASIC 7, PRO 15, ULTRA 30; ADVANCE and higher plans are unlimited\n    - The formula is tested first; if it is invalid, the alert is not created and the 400 response contains the formula error details\n    - The alert stays active until your subscription expires\n    - scope defaults to [\"public\"] when omitted; an omitted category means all stocks\n    ",
+        "description": "\n    Membuat alert untuk mendapatkan notifikasi ketika saham mencapai formula tertentu.\n\n    Respons:\n    - message: Pesan sukses sesuai bahasa (Accept-Language), mis. \"Live Alert baru {name} berhasil ditambahkan\"\n\n    Catatan:\n    - channel menentukan tujuan notifikasi: TELEGRAM (default), WEBHOOK, atau MCP\n    - TELEGRAM: akun Telegram harus sudah terhubung\n    - WEBHOOK: webhook aktif dan paket PRIME, MAX, atau ELITE\n    - MCP: paket PRIME, MAX, atau ELITE; event dikirim ke agen AI yang berlangganan lewat MCP Events\n    - Batas jumlah alert aktif per paket: TRIAL 2, BASIC 7, PRO 15, ULTRA 30; paket ADVANCE ke atas tidak dibatasi\n    - Formula diuji terlebih dahulu; jika tidak valid, alert tidak dibuat dan respons 400 berisi detail kesalahan formula\n    - Alert aktif sampai masa langganan Anda berakhir\n    - scope bernilai [\"public\"] jika tidak dikirim; category yang tidak dikirim berarti semua saham\n\n    ---\n    [English]\n\n    Create an alert to get notified when stocks meet a given formula.\n\n    Response:\n    - message: Success message in the requested language (Accept-Language), e.g. \"New Live Alert {name} added successfully\"\n\n    Notes:\n    - channel selects where notifications go: TELEGRAM (default), WEBHOOK, or MCP\n    - TELEGRAM: a Telegram account must be connected\n    - WEBHOOK: an active webhook and a PRIME, MAX, or ELITE plan\n    - MCP: a PRIME, MAX, or ELITE plan; events go to AI agents subscribed through MCP Events\n    - Active alert limit per plan: TRIAL 2, BASIC 7, PRO 15, ULTRA 30; ADVANCE and higher plans are unlimited\n    - The formula is tested first; if it is invalid, the alert is not created and the 400 response contains the formula error details\n    - The alert stays active until your subscription expires\n    - scope defaults to [\"public\"] when omitted; an omitted category means all stocks\n    ",
         "externalDocs": {
           "url": "https://invezgo.com/id/live-alert",
           "description": "Lihat contoh Live Alert di website Invezgo"
@@ -26527,7 +27414,7 @@
             }
           },
           "400": {
-            "description": "Permintaan tidak dapat diproses - formula tidak valid, akun Telegram belum terhubung, langganan tidak aktif, atau jumlah alert sudah mencapai batas paket Anda",
+            "description": "Permintaan tidak dapat diproses - formula tidak valid, tujuan channel belum siap (Telegram belum terhubung, webhook belum aktif, atau paket tidak mendukung channel), langganan tidak aktif, atau jumlah alert sudah mencapai batas paket Anda",
             "headers": {
               "X-RateLimit-Limit": {
                 "$ref": "#/components/headers/X-RateLimit-Limit"
@@ -27338,7 +28225,7 @@
     },
     "/alerts/{id}": {
       "put": {
-        "description": "\n    Perbarui alert yang sudah dibuat.\n\n    Respons:\n    - message: Pesan sukses sesuai bahasa (Accept-Language), mis. \"Live Alert {name} berhasil diupdate\"\n\n    Catatan:\n    - Formula diuji terlebih dahulu; jika tidak valid, alert tidak diubah dan respons 400 berisi detail kesalahan formula\n    - Membutuhkan langganan aktif dan akun Telegram yang terhubung; masa aktif alert diperpanjang mengikuti masa langganan\n    - Alert yang tidak ditemukan, bukan milik Anda, atau sudah dinonaktifkan menghasilkan 404\n    - scope bernilai [\"public\"] jika tidak dikirim; description dan category yang tidak dikirim akan dikosongkan\n\n    ---\n    [English]\n\n    Update a created alert.\n\n    Response:\n    - message: Success message in the requested language (Accept-Language), e.g. \"Live Alert {name} updated successfully\"\n\n    Notes:\n    - The formula is tested first; if it is invalid, the alert is not changed and the 400 response contains the formula error details\n    - Requires an active subscription and a connected Telegram account; the alert's active period is extended to the subscription expiry\n    - An alert that does not exist, is not yours, or is disabled returns 404\n    - scope defaults to [\"public\"] when omitted; an omitted description or category is cleared\n    ",
+        "description": "\n    Perbarui alert yang sudah dibuat.\n\n    Respons:\n    - message: Pesan sukses sesuai bahasa (Accept-Language), mis. \"Live Alert {name} berhasil diupdate\"\n\n    Catatan:\n    - Formula diuji terlebih dahulu; jika tidak valid, alert tidak diubah dan respons 400 berisi detail kesalahan formula\n    - Membutuhkan langganan aktif; masa aktif alert diperpanjang mengikuti masa langganan\n    - channel yang tidak dikirim tidak mengubah channel alert; tujuan channel harus siap seperti saat membuat alert (Telegram terhubung, atau webhook aktif dan paket PRIME, MAX, atau ELITE untuk WEBHOOK/MCP)\n    - Alert yang tidak ditemukan, bukan milik Anda, atau sudah dinonaktifkan menghasilkan 404\n    - scope bernilai [\"public\"] jika tidak dikirim; description dan category yang tidak dikirim akan dikosongkan\n\n    ---\n    [English]\n\n    Update a created alert.\n\n    Response:\n    - message: Success message in the requested language (Accept-Language), e.g. \"Live Alert {name} updated successfully\"\n\n    Notes:\n    - The formula is tested first; if it is invalid, the alert is not changed and the 400 response contains the formula error details\n    - Requires an active subscription; the alert's active period is extended to the subscription expiry\n    - An omitted channel keeps the alert's channel; the channel destination must be ready as when creating an alert (Telegram connected, or an active webhook and a PRIME, MAX, or ELITE plan for WEBHOOK/MCP)\n    - An alert that does not exist, is not yours, or is disabled returns 404\n    - scope defaults to [\"public\"] when omitted; an omitted description or category is cleared\n    ",
         "externalDocs": {
           "url": "https://invezgo.com/id/live-alert",
           "description": "Lihat contoh Live Alert di website Invezgo"
@@ -27405,7 +28292,7 @@
             }
           },
           "400": {
-            "description": "Permintaan tidak dapat diproses - formula tidak valid, akun Telegram belum terhubung, langganan tidak aktif, atau jumlah alert sudah mencapai batas paket Anda",
+            "description": "Permintaan tidak dapat diproses - formula tidak valid, tujuan channel belum siap (Telegram belum terhubung, webhook belum aktif, atau paket tidak mendukung channel), langganan tidak aktif, atau jumlah alert sudah mencapai batas paket Anda",
             "headers": {
               "X-RateLimit-Limit": {
                 "$ref": "#/components/headers/X-RateLimit-Limit"
@@ -30821,19 +31708,19 @@
                   "total_profit": 1,
                   "total_loss": 1,
                   "total_bep": 0,
-                  "total_buy_value": 9873121,
-                  "total_sell_value": 9900000,
-                  "total_net": 2129,
-                  "win_rate": 50,
-                  "loss_rate": 50,
-                  "bep_rate": 0,
+                  "total_buy_value": 9873121.0,
+                  "total_sell_value": 9900000.0,
+                  "total_net": 2129.0,
+                  "win_rate": 50.0,
+                  "loss_rate": 50.0,
+                  "bep_rate": 0.0,
                   "top_win_value": {
                     "code": "BBCA",
-                    "value": 247467
+                    "value": 247467.0
                   },
                   "top_loss_value": {
                     "code": "ASII",
-                    "value": -245338
+                    "value": -245338.0
                   },
                   "top_win_percent": {
                     "code": "BBCA",
@@ -31097,14 +31984,14 @@
                 "example": [
                   {
                     "date": "2026-10-14",
-                    "net": -245338,
-                    "cumulative_net": -245338,
+                    "net": -245338.0,
+                    "cumulative_net": -245338.0,
                     "close": 7198.41
                   },
                   {
                     "date": "2026-10-20",
-                    "net": 247467,
-                    "cumulative_net": 2129,
+                    "net": 247467.0,
+                    "cumulative_net": 2129.0,
                     "close": 7254.67
                   }
                 ]
@@ -32180,6 +33067,34 @@
           "Indonesia Stock Data API"
         ]
       }
+    },
+    "/ws": {
+      "get": {
+        "operationId": "RealtimeController_marketWebSocket",
+        "summary": "Real-time WebSocket (Running Trade & Order Book)",
+        "description": "\n    Membuka koneksi WebSocket untuk menerima running trade dan order book secara real-time. Khusus paket Elite, maksimal 5 koneksi bersamaan per akun.\n\n    Endpoint ini bukan request HTTP biasa: sambungkan dengan klien WebSocket ke `wss://api.invezgo.com/ws`. Tombol Try it tidak dapat membuka koneksi WebSocket.\n\n    Autentikasi: header `Authorization: Bearer <api_key>` wajib pada request upgrade. Tanpa header atau dengan API key yang salah, koneksi langsung ditolak.\n\n    Pesan dari klien (frame teks JSON):\n    - `{\"op\":\"subscribe\",\"channel\":\"trades\"}`: running trade seluruh saham; tambahkan `codes` untuk kode tertentu, `min_lot` dan/atau `min_value` untuk ukuran transaksi minimal\n    - `{\"op\":\"subscribe\",\"channel\":\"orderbook\",\"codes\":[\"BBCA\"]}`: order book kode tertentu\n    - `{\"op\":\"unsubscribe\",\"channel\":\"...\",\"codes\":[...]}`: berhenti berlangganan\n    - `{\"op\":\"ping\"}`: memeriksa koneksi\n\n    Pesan dari server:\n    - `connected`, `subscribed`, `pong`, `error`, `lagged`\n    - `trades`: `ts` waktu server saat dikirim (Unix ms), `data` berisi daftar transaksi (id, time, code, price, lot, value, change, side); `value` = price x lot x 100 (Rupiah)\n    - `orderbook`: code, side (`bid` atau `offer`), levels, seq\n\n    Penolakan saat handshake (HTTP): 401 API key tidak ada/tidak valid, 403 bukan paket Elite, 429 terlalu banyak koneksi, 500 gangguan server. Kode penutupan setelah terhubung: 4400 pesan tidak valid.\n\n    Panduan lengkap: https://docs.invezgo.com/api-usage/websocket\n\n    ---\n    [English]\n\n    Opens a WebSocket connection that streams running trades and order books in real time. Elite plan only, at most 5 concurrent connections per account.\n\n    This endpoint is not a regular HTTP request: connect a WebSocket client to `wss://api.invezgo.com/ws`. The Try it button cannot open a WebSocket connection.\n\n    Authentication: the `Authorization: Bearer <api_key>` header is required on the upgrade request. Without it, or with an invalid API key, the connection is refused immediately.\n\n    Client messages (JSON text frames):\n    - `{\"op\":\"subscribe\",\"channel\":\"trades\"}`: running trades for every stock; add `codes` for specific codes, `min_lot` and/or `min_value` for a minimum trade size\n    - `{\"op\":\"subscribe\",\"channel\":\"orderbook\",\"codes\":[\"BBCA\"]}`: order book for specific codes\n    - `{\"op\":\"unsubscribe\",\"channel\":\"...\",\"codes\":[...]}`: stop receiving\n    - `{\"op\":\"ping\"}`: check the connection\n\n    Server messages:\n    - `connected`, `subscribed`, `pong`, `error`, `lagged`\n    - `trades`: `ts` server send time (Unix ms), `data` holds the trades (id, time, code, price, lot, value, change, side); `value` = price x lot x 100 (Rupiah)\n    - `orderbook`: code, side (`bid` or `offer`), levels, seq\n\n    Handshake refusals (HTTP): 401 missing/invalid API key, 403 not on the Elite plan, 429 too many connections, 500 server error. Close code after connecting: 4400 invalid message.\n\n    Full guide: https://docs.invezgo.com/en/api-usage/websocket\n    ",
+        "externalDocs": {
+          "url": "https://docs.invezgo.com/api-usage/websocket",
+          "description": "Panduan lengkap WebSocket"
+        },
+        "parameters": [],
+        "responses": {
+          "101": {
+            "description": "Switching Protocols - koneksi beralih ke WebSocket; autentikasi dan data berjalan melalui frame WebSocket"
+          },
+          "400": {
+            "description": "Request bukan WebSocket upgrade yang valid - gunakan klien WebSocket, bukan request HTTP biasa"
+          }
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "tags": [
+          "WebSocket"
+        ]
+      }
     }
   },
   "info": {
@@ -32197,6 +33112,10 @@
     {
       "name": "Indonesia Stock Data API",
       "description": "Referensi & Sumber: BEI"
+    },
+    {
+      "name": "WebSocket",
+      "description": "Streaming running trade dan order book secara real-time melalui satu koneksi WebSocket. Khusus paket Elite. / Real-time running trade and order book streaming over a single WebSocket connection. Elite plan only."
     },
     {
       "name": "Batch",
@@ -32239,7 +33158,8 @@
         "scheme": "bearer",
         "bearerFormat": "JWT",
         "description": "API Key (Hasil Generate pada [API Key](https://invezgo.com/id/setting/api))",
-        "type": "http"
+        "type": "http",
+        "in": "header"
       }
     },
     "schemas": {
@@ -32250,16 +33170,28 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 2048,
-            "description": "Formula untuk screening saham"
+            "description": "Formula untuk screening saham - Mengacu pada [Variabel Formula](https://docs.invezgo.com/features/formula-variables/)"
           },
           "category": {
             "description": "Kategori indeks saham yang ingin disaring (opsional, bisa multi seperti [\"SYARIAH\", \"IDXENERGY\"])",
-            "type": [
-              "array",
-              "null"
-            ],
+            "type": "array",
             "items": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "COMPOSITE",
+                "SYARIAH",
+                "IDXENERGY",
+                "IDXBASIC",
+                "IDXINDUST",
+                "IDXNONCYC",
+                "IDXCYCLIC",
+                "IDXHEALTH",
+                "IDXFINANCE",
+                "IDXPROPERT",
+                "IDXTECHNO",
+                "IDXINFRA",
+                "IDXTRANS"
+              ]
             }
           }
         },
@@ -32274,16 +33206,13 @@
             "type": "string"
           },
           "description": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": "string"
           },
           "scope": {
-            "type": [
-              "array",
-              "null"
+            "default": [
+              "public"
             ],
+            "type": "array",
             "items": {
               "type": "string"
             }
@@ -32293,12 +33222,24 @@
           },
           "category": {
             "description": "Kategori indeks saham yang ingin disaring (opsional, bisa multi seperti [\"SYARIAH\", \"IDXENERGY\"])",
-            "type": [
-              "array",
-              "null"
-            ],
+            "type": "array",
             "items": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "COMPOSITE",
+                "SYARIAH",
+                "IDXENERGY",
+                "IDXBASIC",
+                "IDXINDUST",
+                "IDXNONCYC",
+                "IDXCYCLIC",
+                "IDXHEALTH",
+                "IDXFINANCE",
+                "IDXPROPERT",
+                "IDXTECHNO",
+                "IDXINFRA",
+                "IDXTRANS"
+              ]
             }
           }
         },
@@ -32314,16 +33255,13 @@
             "type": "string"
           },
           "description": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": "string"
           },
           "scope": {
-            "type": [
-              "array",
-              "null"
+            "default": [
+              "public"
             ],
+            "type": "array",
             "items": {
               "type": "string"
             }
@@ -32333,12 +33271,24 @@
           },
           "category": {
             "description": "Kategori indeks saham yang ingin disaring (opsional, bisa multi seperti [\"SYARIAH\", \"IDXENERGY\"])",
-            "type": [
-              "array",
-              "null"
-            ],
+            "type": "array",
             "items": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "COMPOSITE",
+                "SYARIAH",
+                "IDXENERGY",
+                "IDXBASIC",
+                "IDXINDUST",
+                "IDXNONCYC",
+                "IDXCYCLIC",
+                "IDXHEALTH",
+                "IDXFINANCE",
+                "IDXPROPERT",
+                "IDXTECHNO",
+                "IDXINFRA",
+                "IDXTRANS"
+              ]
             }
           }
         },
@@ -32361,14 +33311,10 @@
           },
           "price": {
             "type": "number",
-            "minimum": 1,
-            "format": "double"
+            "minimum": 1
           },
           "note": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": "string",
             "maxLength": 150
           },
           "scope": {
@@ -32408,8 +33354,7 @@
           },
           "price": {
             "type": "number",
-            "minimum": 1,
-            "format": "double"
+            "minimum": 1
           }
         },
         "required": [
@@ -32421,10 +33366,7 @@
         "type": "object",
         "properties": {
           "note": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": "string",
             "maxLength": 150
           }
         }
@@ -32447,24 +33389,30 @@
           },
           "lot": {
             "type": "number",
-            "minimum": 1,
-            "format": "double"
+            "minimum": 1
           },
           "fee": {
             "type": "number",
-            "minimum": 0,
-            "format": "double"
+            "minimum": 0
           },
           "price": {
-            "type": "number",
-            "minimum": 1,
-            "format": "double"
+            "type": "number"
           },
           "status": {
             "default": "BUY",
-            "type": [
-              "string",
-              "null"
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "BUY"
+                ]
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "SELL"
+                ]
+              }
             ]
           },
           "scope": {
@@ -32474,11 +33422,9 @@
             }
           },
           "note": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "maxLength": 150
+            "type": "string",
+            "maxLength": 150,
+            "nullable": true
           }
         },
         "required": [
@@ -32488,17 +33434,15 @@
           "lot",
           "fee",
           "price",
-          "scope"
+          "scope",
+          "note"
         ]
       },
       "NoteJournalTransactionDto": {
         "type": "object",
         "properties": {
           "note": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": "string",
             "maxLength": 150
           }
         }
@@ -32510,32 +33454,56 @@
             "type": "string"
           },
           "description": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": "string"
           },
           "category": {
             "description": "Kategori indeks saham yang ingin disaring (opsional, bisa multi seperti [\"SYARIAH\", \"IDXENERGY\"])",
-            "type": [
-              "array",
-              "null"
-            ],
+            "type": "array",
             "items": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "COMPOSITE",
+                "SYARIAH",
+                "IDXENERGY",
+                "IDXBASIC",
+                "IDXINDUST",
+                "IDXNONCYC",
+                "IDXCYCLIC",
+                "IDXHEALTH",
+                "IDXFINANCE",
+                "IDXPROPERT",
+                "IDXTECHNO",
+                "IDXINFRA",
+                "IDXTRANS"
+              ]
             }
           },
           "every": {
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "FOURTY_FIVE_SECONDS",
+              "ONE_MINUTE",
+              "FIVE_MINUTES",
+              "TEN_MINUTES",
+              "THIRTY_MINUTES",
+              "ONE_HOUR",
+              "END_SESSION",
+              "END_OF_DAY"
+            ]
           },
           "send": {
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "IN_OUT",
+              "IN",
+              "OUT"
+            ]
           },
           "scope": {
-            "type": [
-              "array",
-              "null"
+            "default": [
+              "public"
             ],
+            "type": "array",
             "items": {
               "type": "string"
             }
@@ -32544,7 +33512,17 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 2048,
-            "description": "Formula alert (sama dengan batas formula screener)"
+            "description": "Formula alert, maksimal 2048 karakter (sama dengan formula screener)"
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "TELEGRAM",
+              "WEBHOOK",
+              "MCP"
+            ],
+            "default": "TELEGRAM",
+            "description": "Tujuan pengiriman alert. TELEGRAM (default), WEBHOOK (webhook akun, domain `alert`), atau MCP (MCP Events untuk agen AI). WEBHOOK dan MCP membutuhkan paket PRIME, MAX, atau ELITE."
           }
         },
         "required": [
@@ -32562,12 +33540,24 @@
           },
           "category": {
             "description": "Kategori indeks saham yang ingin disaring (opsional, bisa multi seperti [\"SYARIAH\", \"IDXENERGY\"])",
-            "type": [
-              "array",
-              "null"
-            ],
+            "type": "array",
             "items": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "COMPOSITE",
+                "SYARIAH",
+                "IDXENERGY",
+                "IDXBASIC",
+                "IDXINDUST",
+                "IDXNONCYC",
+                "IDXCYCLIC",
+                "IDXHEALTH",
+                "IDXFINANCE",
+                "IDXPROPERT",
+                "IDXTECHNO",
+                "IDXINFRA",
+                "IDXTRANS"
+              ]
             }
           }
         },
@@ -32582,41 +33572,75 @@
             "type": "string"
           },
           "description": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": "string"
           },
           "category": {
             "description": "Kategori indeks saham yang ingin disaring (opsional, bisa multi seperti [\"SYARIAH\", \"IDXENERGY\"])",
-            "type": [
-              "array",
-              "null"
-            ],
+            "type": "array",
             "items": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "COMPOSITE",
+                "SYARIAH",
+                "IDXENERGY",
+                "IDXBASIC",
+                "IDXINDUST",
+                "IDXNONCYC",
+                "IDXCYCLIC",
+                "IDXHEALTH",
+                "IDXFINANCE",
+                "IDXPROPERT",
+                "IDXTECHNO",
+                "IDXINFRA",
+                "IDXTRANS"
+              ]
             }
           },
           "every": {
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "FOURTY_FIVE_SECONDS",
+              "ONE_MINUTE",
+              "FIVE_MINUTES",
+              "TEN_MINUTES",
+              "THIRTY_MINUTES",
+              "ONE_HOUR",
+              "END_SESSION",
+              "END_OF_DAY"
+            ]
           },
           "send": {
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "IN_OUT",
+              "IN",
+              "OUT"
+            ]
           },
           "formula": {
             "type": "string",
             "minLength": 1,
             "maxLength": 2048,
-            "description": "Formula alert (sama dengan batas formula screener)"
+            "description": "Formula alert, maksimal 2048 karakter (sama dengan formula screener)"
           },
           "scope": {
-            "type": [
-              "array",
-              "null"
+            "default": [
+              "public"
             ],
+            "type": "array",
             "items": {
               "type": "string"
             }
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "TELEGRAM",
+              "WEBHOOK",
+              "MCP"
+            ],
+            "default": "TELEGRAM",
+            "description": "Tujuan pengiriman alert. TELEGRAM (default), WEBHOOK (webhook akun, domain `alert`), atau MCP (MCP Events untuk agen AI). WEBHOOK dan MCP membutuhkan paket PRIME, MAX, atau ELITE. Jika tidak dikirim, channel alert tidak berubah."
           }
         },
         "required": [
@@ -32630,10 +33654,7 @@
         "type": "object",
         "properties": {
           "note": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": "string",
             "maxLength": 150
           }
         }
@@ -34102,6 +35123,7 @@
         "type": "object",
         "required": [
           "code",
+          "date",
           "bid",
           "offer"
         ],
@@ -34109,6 +35131,13 @@
           "code": {
             "type": "string",
             "description": "Stock code; carries the market suffix when market is not RG (e.g. BBCANG)"
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Time of the data in WIB (UTC+7), not UTC. Live data shows when it was retrieved; stored data shows when it was recorded. Null when no data is available.",
+            "example": "2025-09-29T08:58:00.000Z"
           },
           "bid": {
             "type": "array",
@@ -34197,6 +35226,7 @@
         "type": "object",
         "required": [
           "code",
+          "date",
           "open",
           "high",
           "low",
@@ -34219,6 +35249,13 @@
           "code": {
             "type": "string",
             "description": "Stock code (without market suffix)"
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Time of the data in WIB (UTC+7), not UTC. Live data shows when it was retrieved; stored data shows when it was recorded, or 16:15 (market close) for daily data. Null when no data is available.",
+            "example": "2025-09-29T08:58:00.000Z"
           },
           "open": {
             "type": "number",
@@ -34314,6 +35351,13 @@
           "code": {
             "type": "string",
             "description": "Index code"
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Time of the data in WIB (UTC+7), not UTC. Live data shows when it was retrieved; stored data shows 16:15 (market close) of that trading day. Null when no data is available.",
+            "example": "2025-09-29T08:58:00.000Z"
           },
           "open": {
             "description": "Index opening value; may be a numeric string outside trading hours",
@@ -37143,6 +38187,315 @@
         },
         "minItems": 1
       },
+      "AnalysisController_largeOrdersResponse": {
+        "type": "object",
+        "description": "Large aggressive orders of one day (regular board)",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "description": "Number of all aggressor orders that day, before truncation to 300"
+          },
+          "orders": {
+            "type": "array",
+            "description": "The 300 largest orders by value, in ascending time order",
+            "items": {
+              "type": "object",
+              "properties": {
+                "time": {
+                  "type": "string",
+                  "description": "First trade time of the order (HH:MM:SS, WIB)"
+                },
+                "time_last": {
+                  "type": "string",
+                  "description": "Last trade time of the order (HH:MM:SS, WIB)"
+                },
+                "side": {
+                  "type": "string",
+                  "enum": [
+                    "BUY",
+                    "SELL"
+                  ],
+                  "description": "Aggressor side"
+                },
+                "lot": {
+                  "type": "number",
+                  "description": "Total lots"
+                },
+                "value": {
+                  "type": "number",
+                  "description": "Total value (Rupiah)"
+                },
+                "price": {
+                  "type": "integer",
+                  "description": "Volume-weighted average price (Rupiah, rounded)"
+                },
+                "trades": {
+                  "type": "integer",
+                  "description": "Number of trades in the order"
+                },
+                "broker": {
+                  "type": "string",
+                  "description": "Aggressor broker code"
+                },
+                "foreign": {
+                  "type": "boolean",
+                  "description": "True if the aggressor is a foreign investor"
+                }
+              },
+              "required": [
+                "time",
+                "time_last",
+                "side",
+                "lot",
+                "value",
+                "price",
+                "trades",
+                "broker",
+                "foreign"
+              ]
+            }
+          }
+        },
+        "required": [
+          "count",
+          "orders"
+        ]
+      },
+      "AnalysisController_candleBrokersResponse": {
+        "type": "object",
+        "description": "Brokers behind the trades of one minute-aligned time window",
+        "properties": {
+          "aggr_buy_lot": {
+            "type": "number",
+            "description": "Aggressive buy lots"
+          },
+          "aggr_sell_lot": {
+            "type": "number",
+            "description": "Aggressive sell lots"
+          },
+          "foreign_buy_lot": {
+            "type": "number",
+            "description": "Foreign buy lots"
+          },
+          "foreign_sell_lot": {
+            "type": "number",
+            "description": "Foreign sell lots"
+          },
+          "aggr_buy": {
+            "type": "array",
+            "description": "Top 10 aggressive buying brokers",
+            "items": {
+              "type": "object",
+              "properties": {
+                "broker": {
+                  "type": "string",
+                  "description": "Broker code"
+                },
+                "lot": {
+                  "type": "number",
+                  "description": "Lots"
+                },
+                "foreign": {
+                  "type": "boolean",
+                  "description": "True if the broker traded for a foreign investor"
+                }
+              },
+              "required": [
+                "broker",
+                "lot",
+                "foreign"
+              ]
+            }
+          },
+          "aggr_sell": {
+            "type": "array",
+            "description": "Top 10 aggressive selling brokers",
+            "items": {
+              "type": "object",
+              "properties": {
+                "broker": {
+                  "type": "string",
+                  "description": "Broker code"
+                },
+                "lot": {
+                  "type": "number",
+                  "description": "Lots"
+                },
+                "foreign": {
+                  "type": "boolean",
+                  "description": "True if the broker traded for a foreign investor"
+                }
+              },
+              "required": [
+                "broker",
+                "lot",
+                "foreign"
+              ]
+            }
+          },
+          "pass_buy": {
+            "type": "array",
+            "description": "Top 10 passive buying brokers",
+            "items": {
+              "type": "object",
+              "properties": {
+                "broker": {
+                  "type": "string",
+                  "description": "Broker code"
+                },
+                "lot": {
+                  "type": "number",
+                  "description": "Lots"
+                },
+                "foreign": {
+                  "type": "boolean",
+                  "description": "True if the broker traded for a foreign investor"
+                }
+              },
+              "required": [
+                "broker",
+                "lot",
+                "foreign"
+              ]
+            }
+          },
+          "pass_sell": {
+            "type": "array",
+            "description": "Top 10 passive selling brokers",
+            "items": {
+              "type": "object",
+              "properties": {
+                "broker": {
+                  "type": "string",
+                  "description": "Broker code"
+                },
+                "lot": {
+                  "type": "number",
+                  "description": "Lots"
+                },
+                "foreign": {
+                  "type": "boolean",
+                  "description": "True if the broker traded for a foreign investor"
+                }
+              },
+              "required": [
+                "broker",
+                "lot",
+                "foreign"
+              ]
+            }
+          },
+          "net": {
+            "type": "array",
+            "description": "Top 10 brokers by absolute buy minus sell",
+            "items": {
+              "type": "object",
+              "properties": {
+                "broker": {
+                  "type": "string",
+                  "description": "Broker code"
+                },
+                "buy": {
+                  "type": "number",
+                  "description": "Bought lots"
+                },
+                "sell": {
+                  "type": "number",
+                  "description": "Sold lots"
+                },
+                "net": {
+                  "type": "number",
+                  "description": "Buy minus sell (lots)"
+                },
+                "foreign": {
+                  "type": "boolean",
+                  "description": "True if the broker traded for a foreign investor"
+                }
+              },
+              "required": [
+                "broker",
+                "buy",
+                "sell",
+                "net",
+                "foreign"
+              ]
+            }
+          }
+        },
+        "required": [
+          "aggr_buy_lot",
+          "aggr_sell_lot",
+          "foreign_buy_lot",
+          "foreign_sell_lot",
+          "aggr_buy",
+          "aggr_sell",
+          "pass_buy",
+          "pass_sell",
+          "net"
+        ]
+      },
+      "AnalysisController_footprintResponse": {
+        "type": "object",
+        "description": "Footprint of one day: traded lots and value per minute and price, by aggressor side (regular board)",
+        "properties": {
+          "minutes": {
+            "type": "array",
+            "description": "Minutes that have trades, ascending",
+            "items": {
+              "type": "object",
+              "properties": {
+                "time": {
+                  "type": "string",
+                  "description": "Minute of the trades (HH:MM, WIB)"
+                },
+                "rows": {
+                  "type": "array",
+                  "description": "Prices within the minute, ascending",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "price": {
+                        "type": "integer",
+                        "description": "Price (Rupiah)"
+                      },
+                      "buy_lot": {
+                        "type": "number",
+                        "description": "Aggressor-buy lots"
+                      },
+                      "sell_lot": {
+                        "type": "number",
+                        "description": "Aggressor-sell lots"
+                      },
+                      "buy_value": {
+                        "type": "number",
+                        "description": "Aggressor-buy value (Rupiah)"
+                      },
+                      "sell_value": {
+                        "type": "number",
+                        "description": "Aggressor-sell value (Rupiah)"
+                      }
+                    },
+                    "required": [
+                      "price",
+                      "buy_lot",
+                      "sell_lot",
+                      "buy_value",
+                      "sell_value"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "time",
+                "rows"
+              ]
+            }
+          }
+        },
+        "required": [
+          "minutes"
+        ]
+      },
       "AnalysisController_intradayInventoryChartResponse": {
         "type": "object",
         "description": "Intraday price candles plus cumulative broker inventory lines",
@@ -38240,6 +39593,7 @@
           "type": "object",
           "required": [
             "code",
+            "date",
             "bid",
             "offer"
           ],
@@ -38247,6 +39601,13 @@
             "code": {
               "type": "string",
               "description": "Stock code; may carry the market suffix when market is not RG (e.g. BBCANG); empty string when not available"
+            },
+            "date": {
+              "type": "string",
+              "format": "date-time",
+              "nullable": true,
+              "description": "Time of the data in WIB (UTC+7), not UTC. Live data shows when it was retrieved; stored data shows when it was recorded. Null when no data is available.",
+              "example": "2025-09-29T08:58:00.000Z"
             },
             "bid": {
               "type": "array",
@@ -38279,13 +39640,20 @@
       },
       "BatchController_getIntradayDataBatchResponse": {
         "type": "array",
-        "description": "One snapshot per requested code. In realtime data a key is omitted when it is not available; in daily data every key is present; a code without data yields only code and close (null).",
+        "description": "One snapshot per requested code. In realtime data a key is omitted when it is not available; in daily data every key is present; a code without data yields only code, date (null) and close (null).",
         "items": {
           "type": "object",
           "properties": {
             "code": {
               "type": "string",
               "description": "Stock code (carries the market suffix when market is not RG)"
+            },
+            "date": {
+              "type": "string",
+              "format": "date-time",
+              "nullable": true,
+              "description": "Time of the data in WIB (UTC+7), not UTC. Live data shows when it was retrieved; stored data shows 16:15 (market close) of that trading day. Null when no data is available.",
+              "example": "2025-09-29T08:58:00.000Z"
             },
             "open": {
               "type": "number",
@@ -38377,13 +39745,20 @@
       },
       "BatchController_getIntradayIndexBatchResponse": {
         "type": "array",
-        "description": "One snapshot per requested index. In realtime data a key is omitted when it is not available; in daily data every key is present; a code without data yields only code and close (null).",
+        "description": "One snapshot per requested index. In realtime data a key is omitted when it is not available; in daily data every key is present; a code without data yields only code, date (null) and close (null).",
         "items": {
           "type": "object",
           "properties": {
             "code": {
               "type": "string",
               "description": "Index code"
+            },
+            "date": {
+              "type": "string",
+              "format": "date-time",
+              "nullable": true,
+              "description": "Time of the data in WIB (UTC+7), not UTC. Live data shows when it was retrieved; stored data shows 16:15 (market close) of that trading day. Null when no data is available.",
+              "example": "2025-09-29T08:58:00.000Z"
             },
             "open": {
               "type": "number",
