@@ -19,7 +19,7 @@ tier: community
 category: tools
 requires_hermes: ">=0.23.1"
 docs_url: https://invezgo.com
-version: "1.1.0"
+version: "1.1.1"
 platforms: []
 capabilities:
   provides_tools:
